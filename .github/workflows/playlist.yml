@@ -1,0 +1,88 @@
+name: KBPRO TVBOX AUTO UPDATE
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kbpro-tvbox
+  cancel-in-progress: false
+
+jobs:
+
+  generate:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Python Setup
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Requirements
+        run: |
+          pip install -r requirements.txt
+
+      - name: Check 92 Minutes
+        id: timer
+        run: |
+
+          python - <<'PY'
+          import os
+          import time
+
+          file = "last_run.txt"
+
+          now = int(time.time())
+
+          try:
+              last = int(open(file).read().strip())
+          except:
+              last = 0
+
+          if now - last >= 5520:
+              result = "true"
+          else:
+              result = "false"
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"run={result}\n")
+          PY
+
+      - name: Generate Playlist
+        if: steps.timer.outputs.run == 'true'
+        env:
+          IPTV_SOURCE_URL: ${{ secrets.IPTV_SOURCE_URL }}
+        run: |
+          python generate.py
+
+      - name: Update Timer
+        if: steps.timer.outputs.run == 'true'
+        run: |
+          date +%s > last_run.txt
+
+      - name: Commit Files
+        if: steps.timer.outputs.run == 'true'
+        run: |
+
+          git config user.name "KBPRO BOT"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add KB/TVBOX.m3u tvbox.txt last_run.txt
+
+          git diff --cached --quiet || \
+          git commit -m "Update KBPRO TVBOX Playlist"
+
+          git push
