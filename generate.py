@@ -1,18 +1,26 @@
 import os
 import re
 import requests
+import hashlib
+import concurrent.futures
+
 from datetime import datetime, timezone
 from collections import defaultdict
 from urllib.parse import urlparse
 
 # =====================================
-# KB ALL PLAYLIST PRO
+# KBPRO FAST PLAYLIST GENERATOR
 # =====================================
+
+API_URL = os.environ.get("IPTV_SOURCE_URL", "").strip()
 
 OUTPUT = "KB/TVBOX.m3u"
 REPORT = "tvbox.txt"
 
-API_URL = os.environ.get("IPTV_SOURCE_URL", "").strip()
+WORKERS = 20
+
+CONNECT_TIMEOUT = 5
+READ_TIMEOUT = 7
 
 LOGO = (
     "https://raw.githubusercontent.com/Mrbotrx/"
@@ -24,22 +32,18 @@ VIDEO = (
     "refs/heads/main/IPTV_LINKS_VIDEO.mp4"
 )
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 KBPRO-TV/1.0",
+SESSION_HEADERS = {
+    "User-Agent": "Mozilla/5.0 KBPRO-TV/2.0",
     "Accept": "application/json"
 }
-
-TIMEOUT = 15
 
 # =====================================
 # HELPERS
 # =====================================
 
 def clean(value):
-
     if value is None:
         return ""
-
     return str(value).strip()
 
 
@@ -49,7 +53,6 @@ def get_value(data, keys):
         return ""
 
     for key in keys:
-
         value = data.get(key)
 
         if value is not None and value != "":
@@ -69,9 +72,21 @@ def normalize_name(name):
         flags=re.I
     )
 
-    name = re.sub(r"\s+", " ", name)
+    return re.sub(r"\s+", " ", name).strip()
 
-    return name.strip()
+
+def valid_url(url):
+
+    try:
+        parsed = urlparse(url)
+
+        return (
+            parsed.scheme in ("http", "https")
+            and bool(parsed.netloc)
+        )
+
+    except Exception:
+        return False
 
 
 def is_toffee(name, group):
@@ -81,30 +96,13 @@ def is_toffee(name, group):
     ).lower()
 
 
-def valid_url(url):
-
-    try:
-
-        parsed = urlparse(url)
-
-        return (
-            parsed.scheme in ("http", "https")
-            and bool(parsed.netloc)
-        )
-
-    except Exception:
-
-        return False
-
-
 # =====================================
-# API DATA EXTRACTION
+# API EXTRACTION
 # =====================================
 
 def extract_channels(data):
 
     if isinstance(data, list):
-
         return [
             x for x in data
             if isinstance(x, dict)
@@ -112,13 +110,13 @@ def extract_channels(data):
 
     if isinstance(data, dict):
 
-        for key in [
+        for key in (
             "channels",
             "data",
             "results",
             "items",
             "channel_list"
-        ]:
+        ):
 
             value = data.get(key)
 
@@ -137,56 +135,60 @@ def extract_channels(data):
 # STREAM CHECK
 # =====================================
 
-def check_stream(url, channel):
+def check_stream(channel):
 
-    if not valid_url(url):
-        return False
+    url = channel["url"]
 
-    stream_headers = {
-        "User-Agent": clean(
-            get_value(
-                channel,
-                ["user_agent", "userAgent", "ua"]
-            )
-        ) or HEADERS["User-Agent"]
+    headers = {
+        "User-Agent": (
+            channel["user_agent"]
+            or SESSION_HEADERS["User-Agent"]
+        )
     }
 
-    referrer = get_value(
-        channel,
-        ["referrer", "referer", "http_referrer"]
-    )
-
-    if referrer:
-        stream_headers["Referer"] = clean(referrer)
+    if channel["referrer"]:
+        headers["Referer"] = channel["referrer"]
 
     try:
 
-        response = requests.get(
+        with requests.get(
             url,
-            headers=stream_headers,
-            timeout=TIMEOUT,
+            headers=headers,
+            timeout=(
+                CONNECT_TIMEOUT,
+                READ_TIMEOUT
+            ),
             stream=True,
             allow_redirects=True
-        )
+        ) as response:
 
-        status = response.status_code
+            if response.status_code in (200, 206):
 
-        response.close()
+                # Read only a small amount.
+                # Do not download the complete video.
 
-        return status in (200, 206)
+                for chunk in response.iter_content(
+                    chunk_size=1024
+                ):
+
+                    if chunk:
+                        return True
+
+                return False
+
+            return False
 
     except requests.RequestException:
-
         return False
 
 
 # =====================================
-# CHANNEL CONVERSION
+# CHANNEL PARSER
 # =====================================
 
-def convert_channel(channel):
+def parse_channel(channel):
 
-    name = clean(get_value(
+    name = normalize_name(get_value(
         channel,
         ["name", "title", "channel_name", "channelName"]
     ))
@@ -209,26 +211,14 @@ def convert_channel(channel):
     if not name:
         return None
 
-    name = normalize_name(name)
-
     if is_toffee(name, group):
-        return {"skip": True}
-
-    if not url:
-        return {
-            "dead": True,
-            "name": name
-        }
+        return None
 
     if not valid_url(url):
         return {
             "dead": True,
             "name": name
         }
-
-    # Preserve nested stream metadata if present.
-
-    stream_data = {}
 
     streams = channel.get("streams", [])
 
@@ -244,44 +234,39 @@ def convert_channel(channel):
                 ["url", "stream_url", "link"]
             ))
 
-            if stream_url and check_stream(
-                stream_url, stream
-            ):
+            if valid_url(stream_url):
 
-                stream_data = stream
+                channel = {**channel, **stream}
                 url = stream_url
                 break
-
-    metadata = {**channel, **stream_data}
 
     return {
         "name": name,
         "url": url,
         "logo": logo or LOGO,
         "group": group or "All",
+
         "referrer": clean(get_value(
-            metadata,
+            channel,
             ["referrer", "referer", "http_referrer"]
         )),
+
         "user_agent": clean(get_value(
-            metadata,
+            channel,
             ["user_agent", "userAgent", "ua"]
         )),
-        "annotations": metadata.get("annotations", []),
-        "extvlcopt": metadata.get("extvlcopt", []),
+
+        "annotations": channel.get("annotations", []),
+
+        "extvlcopt": channel.get("extvlcopt", [])
     }
 
 
 # =====================================
-# M3U OUTPUT
+# M3U WRITER
 # =====================================
 
-def safe(value):
-
-    return clean(value).replace('"', "'")
-
-
-def add_permanent_channel(lines):
+def add_permanent(lines):
 
     lines.append(
         '#EXTINF:-1 tvg-id="" '
@@ -295,22 +280,16 @@ def add_permanent_channel(lines):
 
 def add_channel(lines, channel, index):
 
+    name = channel["name"] + " ™KB"
+
     channel_id = f"{index:03d}"
-
-    name = safe(channel["name"])
-
-    logo = safe(channel["logo"])
-
-    group = safe(channel["group"])
 
     lines.append(
         f'#EXTINF:-1 tvg-id="{channel_id}" '
         f'tvg-name="{name}" '
-        f'tvg-logo="{logo}" '
-        f'group-title="{group}",{name}'
+        f'tvg-logo="{channel["logo"]}" '
+        f'group-title="{channel["group"]}",{name}'
     )
-
-    # Referrer
 
     if channel["referrer"]:
 
@@ -319,8 +298,6 @@ def add_channel(lines, channel, index):
             + channel["referrer"]
         )
 
-    # User Agent
-
     if channel["user_agent"]:
 
         lines.append(
@@ -328,21 +305,17 @@ def add_channel(lines, channel, index):
             + channel["user_agent"]
         )
 
-    # Annotations
-
     annotations = channel["annotations"]
 
     if isinstance(annotations, list):
 
-        for annotation in annotations:
+        for item in annotations:
 
-            lines.append("# " + clean(annotation))
+            lines.append("# " + clean(item))
 
     elif isinstance(annotations, str) and annotations:
 
         lines.append("# " + annotations)
-
-    # EXTVLCOPT
 
     options = channel["extvlcopt"]
 
@@ -353,7 +326,6 @@ def add_channel(lines, channel, index):
             option = clean(option)
 
             if option.startswith("#EXTVLCOPT:"):
-
                 lines.append(option)
 
     elif isinstance(options, str):
@@ -363,128 +335,137 @@ def add_channel(lines, channel, index):
             option = option.strip()
 
             if option.startswith("#EXTVLCOPT:"):
-
                 lines.append(option)
 
     lines.append(channel["url"])
 
 
 # =====================================
-# MAIN GENERATOR
+# MAIN
 # =====================================
 
 def generate():
 
     if not API_URL:
-
         raise RuntimeError(
-            "IPTV_SOURCE_URL GitHub Secret missing!"
+            "IPTV_SOURCE_URL Secret missing"
         )
 
-    print("KBPRO ALL PLAYLIST GENERATOR")
+    os.makedirs("KB", exist_ok=True)
 
-    print("Fetching private API...")
+    print("KBPRO FAST GENERATOR STARTED")
+
+    # API FETCH
 
     response = requests.get(
         API_URL,
-        headers=HEADERS,
-        timeout=40
+        headers=SESSION_HEADERS,
+        timeout=20
     )
 
     response.raise_for_status()
 
-    data = response.json()
-
-    channels = extract_channels(data)
+    channels = extract_channels(response.json())
 
     if not channels:
+        raise RuntimeError("No API channels found")
 
-        raise RuntimeError(
-            "API returned no channel data."
-        )
-
-    print("Total API channels:", len(channels))
+    print("API Channels:", len(channels))
 
     working = []
-
     dead = []
 
+    prepared = []
     seen_urls = set()
 
-    for number, channel in enumerate(channels, 1):
+    # PARSE CHANNELS
 
-        item = convert_channel(channel)
+    for channel in channels:
+
+        item = parse_channel(channel)
 
         if not item:
-            continue
-
-        if item.get("skip"):
             continue
 
         if item.get("dead"):
 
             dead.append(item["name"])
-
             continue
 
         url = item["url"]
-
-        # Remove duplicate URLs
 
         if url in seen_urls:
             continue
 
         seen_urls.add(url)
 
-        # Test stream
+        prepared.append(item)
 
-        if check_stream(url, channel):
-
-            working.append(item)
-
-        else:
-
-            dead.append(item["name"])
-
-        if number % 25 == 0:
-
-            print(
-                f"Checked {number}/{len(channels)}"
-            )
+    print("Checking:", len(prepared))
+    print("Workers:", WORKERS)
 
     # =================================
-    # DUPLICATE NAME NUMBERING
+    # PARALLEL CHECK
     # =================================
 
-    name_groups = defaultdict(list)
+    with concurrent.futures.ThreadPoolExecutor(
+        max_workers=WORKERS
+    ) as executor:
 
-    for channel in working:
+        futures = {
+            executor.submit(check_stream, item): item
+            for item in prepared
+        }
 
-        key = channel["name"].lower()
+        completed = 0
 
-        name_groups[key].append(channel)
+        for future in concurrent.futures.as_completed(
+            futures
+        ):
 
-    final_channels = []
+            item = futures[future]
 
-    for key, group in name_groups.items():
+            completed += 1
 
-        for position, channel in enumerate(group, 1):
+            try:
+                result = future.result()
+            except Exception:
+                result = False
+
+            if result:
+                working.append(item)
+            else:
+                dead.append(item["name"])
+
+            if completed % 25 == 0:
+
+                print(
+                    f"Progress: {completed}/{len(prepared)}"
+                )
+
+    # =================================
+    # DUPLICATE NAME HANDLING
+    # =================================
+
+    groups = defaultdict(list)
+
+    for item in working:
+
+        groups[item["name"].lower()].append(item)
+
+    final = []
+
+    for group in groups.values():
+
+        for index, item in enumerate(group, 1):
 
             if len(group) > 1:
 
-                channel["name"] += (
-                    f" {position:02d}"
-                )
+                item["name"] += f" {index:02d}"
 
-            channel["name"] += " ™KB"
+            final.append(item)
 
-            final_channels.append(channel)
-
-    # =================================
-    # SORT CHANNELS
-    # =================================
-
-    final_channels.sort(
+    final.sort(
         key=lambda x: x["name"].lower()
     )
 
@@ -492,13 +473,11 @@ def generate():
     # CREATE M3U
     # =================================
 
-    os.makedirs("KB", exist_ok=True)
-
-    total = len(final_channels) + 1
-
     now = datetime.now(
         timezone.utc
     ).strftime("%Y-%m-%d %H:%M UTC")
+
+    total = len(final) + 1
 
     lines = [
         "#EXTM3U",
@@ -508,17 +487,11 @@ def generate():
         ""
     ]
 
-    add_permanent_channel(lines)
+    add_permanent(lines)
 
-    for index, channel in enumerate(
-        final_channels, 1
-    ):
+    for index, item in enumerate(final, 1):
 
-        add_channel(
-            lines,
-            channel,
-            index
-        )
+        add_channel(lines, item, index)
 
     with open(
         OUTPUT,
@@ -529,10 +502,10 @@ def generate():
         file.write("\n".join(lines) + "\n")
 
     # =================================
-    # DEAD CHANNEL REPORT
+    # DEAD REPORT
     # =================================
 
-    dead_unique = sorted(
+    dead = sorted(
         set(dead),
         key=str.lower
     )
@@ -542,21 +515,18 @@ def generate():
         "       KBPRO TVBOX REPORT",
         "================================",
         f"Updated: {now}",
-        "",
         f"API Channels: {len(channels)}",
-        f"Working Channels: {len(final_channels)}",
-        f"Dead Channels: {len(dead_unique)}",
+        f"Working Channels: {len(final)}",
+        f"Dead Channels: {len(dead)}",
         f"Total Playlist: {total}",
         "",
         "---------- DEAD CHANNELS ----------",
         ""
     ]
 
-    if dead_unique:
+    if dead:
 
-        for index, name in enumerate(
-            dead_unique, 1
-        ):
+        for index, name in enumerate(dead, 1):
 
             report.append(
                 f"{index:03d}. {name}"
@@ -564,15 +534,12 @@ def generate():
 
     else:
 
-        report.append(
-            "No dead channels found."
-        )
+        report.append("No dead channels found.")
 
     report.extend([
         "",
         "================================",
-        "          END REPORT",
-        "================================"
+        "END REPORT"
     ])
 
     with open(
@@ -583,21 +550,13 @@ def generate():
 
         file.write("\n".join(report) + "\n")
 
-    # =================================
-    # SUMMARY
-    # =================================
+    print("\n========== SUCCESS ==========")
 
-    print("\nGENERATION SUCCESS")
-
-    print("Working:", len(final_channels))
-
-    print("Dead:", len(dead_unique))
-
-    print("M3U:", OUTPUT)
-
+    print("Working:", len(final))
+    print("Dead:", len(dead))
+    print("Playlist:", OUTPUT)
     print("Report:", REPORT)
 
 
 if __name__ == "__main__":
-
     generate()
