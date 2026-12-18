@@ -1,54 +1,243 @@
- name: KBPRO TVBOX AUTO UPDATE
+name: 🚀 KBPRO TVBOX ADVANCED BOT
+
+run-name: "KBPRO TVBOX | ${{ github.event_name == 'workflow_dispatch' && 'Manual Update' || 'Automatic Update' }}"
 
 on:
   workflow_dispatch:
+    inputs:
+      update_mode:
+        description: "Select Update Mode"
+        required: true
+        default: "full"
+        type: choice
+        options:
+          - full
+          - playlist-only
+
+      force_update:
+        description: "Force GitHub Update"
+        required: false
+        default: false
+        type: boolean
 
   schedule:
     - cron: "0 */2 * * *"
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
-  group: kbpro-tvbox
+  group: kbpro-tvbox-advanced
   cancel-in-progress: false
 
 jobs:
+
   generate:
 
+    name: "⚡ Generate IPTV Playlist"
+
     runs-on: ubuntu-latest
+
     timeout-minutes: 30
+
+    outputs:
+      status: ${{ steps.result.outputs.status }}
 
     steps:
 
-      - name: Checkout Repository
+      # 1. START DASHBOARD
+
+      - name: 🚀 Bot Initialization
+        run: |
+          echo "================================"
+          echo " KBPRO TVBOX ADVANCED BOT"
+          echo "================================"
+          echo "Mode: ${{ github.event.inputs.update_mode || 'automatic' }}"
+          echo "Event: ${{ github.event_name }}"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Started: $(date -u)"
+
+      # 2. CHECKOUT
+
+      - name: 📥 Checkout Repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Setup Python
+      # 3. PYTHON
+
+      - name: 🐍 Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
 
-      - name: Install Requirements
+      # 4. DEPENDENCIES
+
+      - name: 📦 Install Dependencies
         run: |
+          python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Generate Playlist
+      # 5. GENERATOR
+
+      - name: 📺 Generate Playlist
         env:
           IPTV_SOURCE_URL: ${{ secrets.IPTV_SOURCE_URL }}
+          PYTHONUNBUFFERED: "1"
         run: |
           python generate.py
 
-      - name: Commit and Push
+      # 6. VALIDATION
+
+      - name: 🔍 Validate Playlist
+        id: validate
         run: |
-          git config user.name "KBPRO BOT"
+
+          python - <<'PY'
+          import os
+          import sys
+
+          files = [
+              "KB/TVBOX.m3u",
+              "tvbox.txt"
+          ]
+
+          for path in files:
+              if not os.path.isfile(path):
+                  print("Missing:", path)
+                  sys.exit(1)
+
+              if os.path.getsize(path) == 0:
+                  print("Empty:", path)
+                  sys.exit(1)
+
+          with open("KB/TVBOX.m3u", encoding="utf-8") as f:
+              content = f.read()
+
+          if not content.startswith("#EXTM3U"):
+              sys.exit("Invalid M3U header")
+
+          if "PRO TV" not in content:
+              sys.exit("Permanent channel missing")
+
+          if not content.strip().endswith(
+              ".mp4"
+          ) and not any(
+              line.startswith("http")
+              for line in content.splitlines()
+          ):
+              sys.exit("No stream URLs found")
+
+          print("Playlist validation successful")
+          PY
+
+      # 7. COMMIT
+
+      - name: 💾 Smart GitHub Update
+        id: result
+        run: |
+
+          git config user.name "KBPRO ADVANCED BOT"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           git add KB/TVBOX.m3u tvbox.txt
 
-          git diff --cached --quiet || \
-          git commit -m "Update KBPRO TVBOX Playlist"
+          if git diff --cached --quiet; then
 
-          git push
+            echo "No changes detected"
+
+            echo "status=unchanged" >> $GITHUB_OUTPUT
+
+          else
+
+            git commit -m "🚀 KBPRO TVBOX Auto Update"
+
+            git push origin HEAD:${GITHUB_REF_NAME}
+
+            echo "status=updated" >> $GITHUB_OUTPUT
+
+          fi
+
+      # 8. DASHBOARD
+
+      - name: 📊 Generate Dashboard
+        if: always()
+        run: |
+
+          python - <<'PY'
+          import os
+          import re
+          from datetime import datetime, timezone
+
+          summary = os.environ["GITHUB_STEP_SUMMARY"]
+
+          playlist = "KB/TVBOX.m3u"
+          report = "tvbox.txt"
+
+          working = 0
+          dead = 0
+
+          if os.path.exists(playlist):
+
+              with open(playlist, encoding="utf-8") as f:
+                  for line in f:
+                      if line.startswith("#EXTINF:"):
+                          working += 1
+
+          if os.path.exists(report):
+
+              with open(report, encoding="utf-8") as f:
+                  text = f.read()
+
+              match = re.search(
+                  r"Dead Channels:\s*(\d+)",
+                  text
+              )
+
+              if match:
+                  dead = int(match.group(1))
+
+          with open(summary, "a", encoding="utf-8") as f:
+
+              f.write("# 🚀 KBPRO TVBOX BOT DASHBOARD\n\n")
+
+              f.write("| Information | Status |\n")
+              f.write("|---|---|\n")
+              f.write(f"| Repository | {os.environ['GITHUB_REPOSITORY']} |\n")
+              f.write(f"| Trigger | {os.environ['GITHUB_EVENT_NAME']} |\n")
+              f.write(f"| Playlist | {'READY' if os.path.exists(playlist) else 'MISSING'} |\n")
+              f.write(f"| Working Playlist Entries | {working} |\n")
+              f.write(f"| Dead Channels | {dead} |\n")
+              f.write(f"| Update Time | {datetime.now(timezone.utc)} |\n")
+
+              f.write("\n## 📁 Output Files\n\n")
+              f.write("- `KB/TVBOX.m3u`\n")
+              f.write("- `tvbox.txt`\n")
+
+              f.write("\n## ⚙️ Automation\n\n")
+              f.write("- Smart Update\n")
+              f.write("- Duplicate Commit Prevention\n")
+              f.write("- Playlist Validation\n")
+              f.write("- Automatic Report\n")
+          PY
+
+      # 9. FINAL STATUS
+
+      - name: ✅ Bot Finished
+        if: success()
+        run: |
+          echo "================================"
+          echo " KBPRO BOT: SUCCESS"
+          echo "================================"
+          echo "Playlist: KB/TVBOX.m3u"
+          echo "Report: tvbox.txt"
+          echo "================================"
+
+      - name: ❌ Error Report
+        if: failure()
+        run: |
+          echo "KBPRO BOT FAILED"
+          echo "Check previous steps for errors."
