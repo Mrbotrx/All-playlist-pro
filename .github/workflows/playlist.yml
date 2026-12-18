@@ -1,28 +1,25 @@
-name: KBPRO TVBOX AUTO UPDATE
+ name: KBPRO TVBOX AUTO UPDATE
 
 on:
   workflow_dispatch:
 
+  schedule:
+    - cron: "0 */2 * * *"
+
 permissions:
   contents: write
-  actions: write
 
 concurrency:
-  group: kbpro-tvbox-auto
+  group: kbpro-tvbox
   cancel-in-progress: false
 
 jobs:
   generate:
 
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 30
 
     steps:
-
-      - name: Record Start Time
-        id: timer
-        run: |
-          echo "START=$(date +%s)" >> $GITHUB_OUTPUT
 
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -52,26 +49,6 @@ jobs:
           git add KB/TVBOX.m3u tvbox.txt
 
           git diff --cached --quiet || \
-          git commit -m "Auto Update TVBOX Playlist"
+          git commit -m "Update KBPRO TVBOX Playlist"
 
           git push
-
-      - name: Wait Until 92 Minutes
-        run: |
-          START=${{ steps.timer.outputs.START }}
-          NOW=$(date +%s)
-
-          ELAPSED=$((NOW - START))
-          WAIT=$((5520 - ELAPSED))
-
-          if [ "$WAIT" -gt 0 ]; then
-            echo "Waiting $WAIT seconds..."
-            sleep "$WAIT"
-          fi
-
-      - name: Schedule Next Run
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh workflow run playlist.yml \
-            --ref "${GITHUB_REF_NAME}"
