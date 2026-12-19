@@ -1,23 +1,19 @@
 import os
 import json
-import re
+import requests
+
 from pathlib import Path
 from urllib.parse import urlparse
 
-# ==================================
+# =====================================
 # DEEPTO PLAYLIST GENERATOR
 # MADE BY KALLYAN BISWAS
-# ==================================
-
-OUTPUT = Path("movie/deeptoplay/kb.m3u")
-
-SOURCE = Path(
-    "movie/deeptoplay/authorized.json"
-)
+# =====================================
 
 API_URL = os.getenv("DEEPTO_API_URL", "")
-
 API_TOKEN = os.getenv("DEEPTO_API_TOKEN", "")
+
+OUTPUT = Path("movie/deeptoplay/kb.m3u")
 
 LOGO = (
     "https://raw.githubusercontent.com/Mrbotrx/"
@@ -30,200 +26,203 @@ PERMANENT_VIDEO = (
 )
 
 FACEBOOK = "www.Facebook.com/kallyan.biswas.29"
-
 TELEGRAM = "https://t.me/iptvlinksm3u8"
+TELEGRAM_GROUP = "https://t.me/+3jQXyzee8EBiMjE1"
 
-TELEGRAM_GROUP = (
-    "https://t.me/+3jQXyzee8EBiMjE1"
-)
-
-
-def clean(value):
-
-    value = str(value or "")
-
-    value = value.replace('"', "'")
-
-    value = re.sub(r"[\r\n]+", " ", value)
-
-    return value.strip()
+TIMEOUT = 30
+MAX_PAGES = 1000
 
 
 def valid_url(url):
 
-    try:
-
-        parsed = urlparse(url)
-
-        return (
-            parsed.scheme == "https"
-            and bool(parsed.netloc)
-        )
-
-    except Exception:
-
+    if not isinstance(url, str):
         return False
 
+    parsed = urlparse(url)
 
-def load_movies():
+    return (
+        parsed.scheme == "https"
+        and bool(parsed.netloc)
+    )
 
-    if not SOURCE.exists():
 
-        return []
+def get_session():
 
-    with open(
-        SOURCE,
-        "r",
-        encoding="utf-8"
-    ) as file:
+    session = requests.Session()
 
-        data = json.load(file)
+    session.headers.update({
+        "Accept": "application/json",
+        "User-Agent": "KB-Playlist-Generator/1.0"
+    })
 
-    if not isinstance(data, list):
-
-        raise ValueError(
-            "authorized.json must contain a list"
+    if API_TOKEN:
+        session.headers["Authorization"] = (
+            f"Bearer {API_TOKEN}"
         )
 
-    return data
+    return session
 
 
-def generate():
+def scan_catalog(session):
+
+    if not API_URL:
+        raise RuntimeError(
+            "DEEPTO_API_URL is not configured"
+        )
+
+    current_url = API_URL
+
+    visited = set()
+    catalog = []
+
+    for page in range(MAX_PAGES):
+
+        if not valid_url(current_url):
+            raise RuntimeError(
+                "Invalid pagination URL"
+            )
+
+        if current_url in visited:
+            break
+
+        visited.add(current_url)
+
+        response = session.get(
+            current_url,
+            timeout=TIMEOUT
+        )
+
+        response.raise_for_status()
+
+        data = response.json()
+
+        if not isinstance(data, dict):
+            raise RuntimeError(
+                "Unexpected API response"
+            )
+
+        sections = data.get("sections", [])
+
+        if isinstance(sections, list):
+
+            for section in sections:
+
+                if not isinstance(section, dict):
+                    continue
+
+                items = section.get("items", [])
+
+                if not isinstance(items, list):
+                    continue
+
+                for item in items:
+
+                    if isinstance(item, dict):
+                        catalog.append(item)
+
+        paginator = data.get(
+            "sections_paginator", {}
+        )
+
+        links = paginator.get("links", {})
+
+        next_url = links.get("next")
+
+        if not next_url:
+            break
+
+        current_url = next_url
+
+    return catalog
+
+
+def select_poster(item):
+
+    return (
+        item.get("poster")
+        or item.get("tv_cover")
+        or item.get("thumbnail")
+        or item.get("thumbnail_background")
+        or ""
+    )
+
+
+def build_metadata(item):
+
+    return {
+        "id": item.get("id"),
+        "title": item.get("title", ""),
+        "type": item.get("type", ""),
+        "language": item.get("language", ""),
+        "poster": select_poster(item),
+        "content_access": item.get(
+            "content_access"
+        ),
+        "clips": len(item.get("clips", []))
+    }
+
+
+def main():
 
     OUTPUT.parent.mkdir(
         parents=True,
         exist_ok=True
     )
 
-    movies = load_movies()
+    session = get_session()
 
-    entries = []
+    catalog = scan_catalog(session)
 
-    seen = set()
+    print("Catalog items:", len(catalog))
 
-    # ==================================
-    # PERMANENT CHANNEL
-    # ==================================
+    metadata = []
 
-    entries.append(
-        f'''#EXTINF:-1 tvg-id=""
-tvg-name="IPTV LINKS"
-tvg-logo="{LOGO}"
-group-title="IPTV",IPTV LINKS
-{PERMANENT_VIDEO}'''
+    for item in catalog:
+
+        metadata.append(
+            build_metadata(item)
+        )
+
+    # Keep catalog metadata separate from
+    # authorized stream publication.
+
+    metadata_path = OUTPUT.parent / "catalog.json"
+
+    metadata_path.write_text(
+        json.dumps(
+            metadata,
+            ensure_ascii=False,
+            indent=2
+        ),
+        encoding="utf-8"
     )
 
-    seen.add(PERMANENT_VIDEO)
-
-    # ==================================
-    # MOVIES
-    # ==================================
-
-    for movie in movies:
-
-        if not isinstance(movie, dict):
-
-            continue
-
-        title = clean(movie.get("title"))
-
-        url = clean(movie.get("url"))
-
-        logo = clean(movie.get("logo"))
-
-        subtitle = clean(
-            movie.get("subtitle")
-        )
-
-        group = clean(
-            movie.get("group", "Movies")
-        )
-
-        if not title or not valid_url(url):
-
-            continue
-
-        if url in seen:
-
-            continue
-
-        if logo and not valid_url(logo):
-
-            logo = ""
-
-        if subtitle and not valid_url(subtitle):
-
-            subtitle = ""
-
-        path = urlparse(url).path.lower()
-
-        if path.endswith(".m3u8"):
-
-            media_type = "HLS"
-
-        elif path.endswith(".mp4"):
-
-            media_type = "MP4"
-
-        else:
-
-            continue
-
-        entry = (
-            f'#EXTINF:-1 '
-            f'tvg-name="{title}" '
-            f'tvg-logo="{logo}" '
-            f'group-title="{group}",'
-            f'{title} [{media_type}]\n'
-        )
-
-        if subtitle:
-
-            entry += (
-                f'#EXTVLCOPT:sub-file={subtitle}\n'
-            )
-
-        entry += url
-
-        entries.append(entry)
-
-        seen.add(url)
-
-    # ==================================
-    # HEADER
-    # ==================================
-
-    total = len(entries)
-
     header = f"""#EXTM3U
-# =====================================
-# DEEPTO PLAYLIST KB
-# TOTAL CONTENTS: {total}
+# PLAYLIST: DEEPTO PLAY KB
 # MADE BY: KALLYAN BISWAS
 # FACEBOOK: {FACEBOOK}
 # TELEGRAM: {TELEGRAM}
 # TELEGRAM GROUP: {TELEGRAM_GROUP}
-# UPDATE: AUTOMATIC DAILY
-# PERMANENT CHANNEL: IPTV LINKS
-# =====================================
+# CATALOG ITEMS: {len(metadata)}
+# UPDATE: DAILY
+"""
+
+    permanent = f"""
+#EXTINF:-1 tvg-id="" tvg-name="IPTV LINKS" tvg-logo="{LOGO}" group-title="IPTV",IPTV LINKS
+{PERMANENT_VIDEO}
 """
 
     OUTPUT.write_text(
-        header + "\n".join(entries) + "\n",
+        header + permanent,
         encoding="utf-8"
     )
 
-    print("================================")
-    print("DEEPTO PLAYLIST GENERATOR")
-    print("================================")
-
-    print("Total:", total)
-
+    print("==============================")
+    print("DEEPTO GENERATOR SUCCESS")
+    print("Catalog:", len(metadata))
     print("Output:", OUTPUT)
-
-    print("Status: SUCCESS")
+    print("==============================")
 
 
 if __name__ == "__main__":
-
-    generate()
+    main()
