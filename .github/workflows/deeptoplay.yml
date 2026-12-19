@@ -1,58 +1,78 @@
-name: DEEPTO PLAYLIST BOT
+name: KB DeepToPlay Auto Generator
 
 on:
   workflow_dispatch:
 
   schedule:
+    # Daily at 18:30 UTC = 00:30 Bangladesh time
     - cron: "30 18 * * *"
 
   push:
     paths:
       - "scripts/deeptoplay_generator.py"
+      - ".github/workflows/deeptoplay.yml"
 
 permissions:
   contents: write
 
 concurrency:
-  group: deeptoplay-bot
+  group: kb-deeptoplay
   cancel-in-progress: false
 
 jobs:
 
   generate:
+    name: Generate DeepToPlay Playlist
 
     runs-on: ubuntu-latest
 
+    timeout-minutes: 30
+
     steps:
 
-      - name: Checkout
+      - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Python Setup
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Install Dependencies
-        run: pip install requests
+      - name: Install Requirements
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
 
-      - name: Generate
+      - name: Run Generator
         env:
           DEEPTO_API_URL: ${{ secrets.DEEPTO_API_URL }}
           DEEPTO_API_TOKEN: ${{ secrets.DEEPTO_API_TOKEN }}
-        run: python scripts/deeptoplay_generator.py
+        run: |
+          python scripts/deeptoplay_generator.py
 
-      - name: Push Updates
+      - name: Commit Playlist
         run: |
 
-          git config user.name "KB PLAYLIST BOT"
-          git config user.email "actions@users.noreply.github.com"
+          git config user.name "KB DEEPTO BOT"
 
-          git add movie/deeptoplay/
+          git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          if ! git diff --cached --quiet; then
-            git commit -m "Update DeeptoPlay catalog"
-            git push
+          git add movie/deeptoplay/kb.m3u
+
+          if git diff --cached --quiet; then
+            echo "No changes detected."
           else
-            echo "Nothing to update"
+            git commit -m "Update DeepToPlay Playlist"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
+
+      - name: Workflow Summary
+        if: always()
+        run: |
+          echo "================================"
+          echo "KB DEEPToPLAY GENERATOR"
+          echo "================================"
+          echo "Workflow completed."
