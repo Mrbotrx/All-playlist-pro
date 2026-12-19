@@ -1,21 +1,11 @@
 #EXTM3U
-# =====================================
-# DEEPTO PLAYLIST KB
-# TOTAL CONTENTS: 3
+# PLAYLIST: DEEPTO PLAY KB
 # MADE BY: KALLYAN BISWAS
 # FACEBOOK: www.Facebook.com/kallyan.biswas.29
 # TELEGRAM: https://t.me/iptvlinksm3u8
 # TELEGRAM GROUP: https://t.me/+3jQXyzee8EBiMjE1
-# UPDATE: AUTOMATIC DAILY
-# PERMANENT CHANNEL: IPTV LINKS
-# =====================================
-#EXTINF:-1 tvg-id=""
-tvg-name="IPTV LINKS"
-tvg-logo="https://raw.githubusercontent.com/Mrbotrx/Mrbotrx/refs/heads/main/IPTV_LINKS_LOGO.jpg"
-group-title="IPTV",IPTV LINKS
+# CATALOG ITEMS: 0
+# UPDATE: DAILY
+
+#EXTINF:-1 tvg-id="" tvg-name="IPTV LINKS" tvg-logo="https://raw.githubusercontent.com/Mrbotrx/Mrbotrx/refs/heads/main/IPTV_LINKS_LOGO.jpg" group-title="IPTV",IPTV LINKS
 https://github.com/Mrbotrx/Mrbotrx/raw/refs/heads/main/IPTV_LINKS_VIDEO.mp4
-#EXTINF:-1 tvg-name="My Movie" tvg-logo="https://example.com/poster.jpg" group-title="Movies",My Movie [HLS]
-https://example.com/my-movie.m3u8
-#EXTINF:-1 tvg-name="My MP4 Video" tvg-logo="https://example.com/poster2.jpg" group-title="Movies",My MP4 Video [MP4]
-#EXTVLCOPT:sub-file=https://example.com/subtitle.vtt
-https://example.com/video.mp4
