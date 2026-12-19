@@ -1,19 +1,24 @@
 import os
+import re
 import json
 import requests
 
 from pathlib import Path
 from urllib.parse import urlparse
 
-# =====================================
-# DEEPTO PLAYLIST GENERATOR
+# ==========================================
+# DEEPTO PLAY ADVANCED CATALOG GENERATOR
 # MADE BY KALLYAN BISWAS
-# =====================================
+# ==========================================
 
 API_URL = os.getenv("DEEPTO_API_URL", "")
 API_TOKEN = os.getenv("DEEPTO_API_TOKEN", "")
 
 OUTPUT = Path("movie/deeptoplay/kb.m3u")
+CATALOG = Path("movie/deeptoplay/catalog.json")
+
+MAX_PAGES = 1000
+TIMEOUT = 30
 
 LOGO = (
     "https://raw.githubusercontent.com/Mrbotrx/"
@@ -27,10 +32,18 @@ PERMANENT_VIDEO = (
 
 FACEBOOK = "www.Facebook.com/kallyan.biswas.29"
 TELEGRAM = "https://t.me/iptvlinksm3u8"
-TELEGRAM_GROUP = "https://t.me/+3jQXyzee8EBiMjE1"
+GROUP = "https://t.me/+3jQXyzee8EBiMjE1"
 
-TIMEOUT = 30
-MAX_PAGES = 1000
+
+def clean(value):
+
+    value = str(value or "")
+
+    return re.sub(
+        r"[\r\n]+",
+        " ",
+        value
+    ).strip()
 
 
 def valid_url(url):
@@ -52,10 +65,11 @@ def get_session():
 
     session.headers.update({
         "Accept": "application/json",
-        "User-Agent": "KB-Playlist-Generator/1.0"
+        "User-Agent": "KB-Deepto-Catalog/1.0"
     })
 
     if API_TOKEN:
+
         session.headers["Authorization"] = (
             f"Bearer {API_TOKEN}"
         )
@@ -63,32 +77,34 @@ def get_session():
     return session
 
 
-def scan_catalog(session):
+def scan_pages(session):
 
     if not API_URL:
+
         raise RuntimeError(
-            "DEEPTO_API_URL is not configured"
+            "DEEPTO_API_URL missing"
         )
 
-    current_url = API_URL
+    current = API_URL
 
     visited = set()
-    catalog = []
+    records = []
 
     for page in range(MAX_PAGES):
 
-        if not valid_url(current_url):
+        if not valid_url(current):
+
             raise RuntimeError(
-                "Invalid pagination URL"
+                "Invalid API pagination URL"
             )
 
-        if current_url in visited:
+        if current in visited:
             break
 
-        visited.add(current_url)
+        visited.add(current)
 
         response = session.get(
-            current_url,
+            current,
             timeout=TIMEOUT
         )
 
@@ -97,132 +113,188 @@ def scan_catalog(session):
         data = response.json()
 
         if not isinstance(data, dict):
-            raise RuntimeError(
-                "Unexpected API response"
-            )
+            break
 
-        sections = data.get("sections", [])
-
-        if isinstance(sections, list):
-
-            for section in sections:
-
-                if not isinstance(section, dict):
-                    continue
-
-                items = section.get("items", [])
-
-                if not isinstance(items, list):
-                    continue
-
-                for item in items:
-
-                    if isinstance(item, dict):
-                        catalog.append(item)
-
-        paginator = data.get(
-            "sections_paginator", {}
+        sections = data.get(
+            "sections",
+            []
         )
 
-        links = paginator.get("links", {})
+        for section in sections:
+
+            if not isinstance(section, dict):
+                continue
+
+            items = section.get(
+                "items",
+                []
+            )
+
+            for item in items:
+
+                if not isinstance(item, dict):
+                    continue
+
+                content = item.get(
+                    "content"
+                )
+
+                if isinstance(content, dict):
+
+                    records.append(content)
+
+                else:
+
+                    records.append(item)
+
+        paginator = data.get(
+            "sections_paginator",
+            {}
+        )
+
+        links = paginator.get(
+            "links",
+            {}
+        )
 
         next_url = links.get("next")
 
         if not next_url:
             break
 
-        current_url = next_url
+        current = next_url
 
-    return catalog
+    return records
 
 
-def select_poster(item):
+def get_logo(item):
 
     return (
         item.get("poster")
         or item.get("tv_cover")
         or item.get("thumbnail")
+        or item.get("poster_background")
         or item.get("thumbnail_background")
         or ""
     )
 
 
-def build_metadata(item):
+def build_catalog(records):
 
-    return {
-        "id": item.get("id"),
-        "title": item.get("title", ""),
-        "type": item.get("type", ""),
-        "language": item.get("language", ""),
-        "poster": select_poster(item),
-        "content_access": item.get(
-            "content_access"
-        ),
-        "clips": len(item.get("clips", []))
-    }
+    output = []
+    seen = set()
+
+    for item in records:
+
+        item_id = str(
+            item.get("id", "")
+        )
+
+        if item_id in seen:
+            continue
+
+        seen.add(item_id)
+
+        output.append({
+
+            "id": item_id,
+
+            "title": clean(
+                item.get("title")
+            ),
+
+            "type": clean(
+                item.get("type")
+            ),
+
+            "language": clean(
+                item.get("language")
+            ),
+
+            "poster": get_logo(item),
+
+            "content_access": item.get(
+                "content_access"
+            ),
+
+            "release_date": item.get(
+                "release_date"
+            ),
+
+            "route_uri": item.get(
+                "route_uri"
+            ),
+
+            "clip_count": len(
+                item.get("clips", [])
+            )
+
+        })
+
+    return output
 
 
-def main():
+def write_playlist():
 
     OUTPUT.parent.mkdir(
         parents=True,
         exist_ok=True
     )
 
+    CATALOG.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
     session = get_session()
 
-    catalog = scan_catalog(session)
+    records = scan_pages(session)
 
-    print("Catalog items:", len(catalog))
+    catalog = build_catalog(records)
 
-    metadata = []
-
-    for item in catalog:
-
-        metadata.append(
-            build_metadata(item)
-        )
-
-    # Keep catalog metadata separate from
-    # authorized stream publication.
-
-    metadata_path = OUTPUT.parent / "catalog.json"
-
-    metadata_path.write_text(
+    CATALOG.write_text(
         json.dumps(
-            metadata,
-            ensure_ascii=False,
-            indent=2
+            catalog,
+            indent=2,
+            ensure_ascii=False
         ),
         encoding="utf-8"
     )
 
+    # Permanent channel first.
+    permanent = (
+        f'#EXTINF:-1 tvg-id="" '
+        f'tvg-name="IPTV LINKS" '
+        f'tvg-logo="{LOGO}" '
+        f'group-title="IPTV",IPTV LINKS\n'
+        f'{PERMANENT_VIDEO}'
+    )
+
     header = f"""#EXTM3U
-# PLAYLIST: DEEPTO PLAY KB
+# =====================================
+# DEEPTO PLAY KB
 # MADE BY: KALLYAN BISWAS
 # FACEBOOK: {FACEBOOK}
 # TELEGRAM: {TELEGRAM}
-# TELEGRAM GROUP: {TELEGRAM_GROUP}
-# CATALOG ITEMS: {len(metadata)}
-# UPDATE: DAILY
-"""
-
-    permanent = f"""
-#EXTINF:-1 tvg-id="" tvg-name="IPTV LINKS" tvg-logo="{LOGO}" group-title="IPTV",IPTV LINKS
-{PERMANENT_VIDEO}
+# TELEGRAM GROUP: {GROUP}
+# TOTAL CATALOG: {len(catalog)}
+# UPDATE: DAILY AUTOMATIC
+# =====================================
 """
 
     OUTPUT.write_text(
-        header + permanent,
+        header + "\n" + permanent + "\n",
         encoding="utf-8"
     )
 
-    print("==============================")
-    print("DEEPTO GENERATOR SUCCESS")
-    print("Catalog:", len(metadata))
-    print("Output:", OUTPUT)
-    print("==============================")
+    print("================================")
+    print("DEEPTO PLAY GENERATOR")
+    print("================================")
+    print("Catalog:", len(catalog))
+    print("Playlist:", OUTPUT)
+    print("Status: SUCCESS")
 
 
 if __name__ == "__main__":
-    main()
+
+    write_playlist()
