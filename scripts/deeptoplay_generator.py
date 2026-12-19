@@ -1,125 +1,62 @@
-#!/usr/bin/env python3
-
-# ============================================================
-# KB DEEPToPLAY ADVANCED GENERATOR
-# MADE BY : KALLYAN BISWAS
-# Repository: Mrbotrx/All-playlist-pro
-# ============================================================
-
 import os
 import re
-import sys
 import json
-import time
 import base64
 import logging
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urlparse
+from collections import deque
 
 import requests
 
 
-# ============================================================
+# =====================================================
 # CONFIG
-# ============================================================
+# =====================================================
 
 API_URL = os.getenv("DEEPTO_API_URL", "").strip()
 API_TOKEN = os.getenv("DEEPTO_API_TOKEN", "").strip()
 
 OUTPUT_FILE = "movie/deeptoplay/kb.m3u"
 
-MAX_PAGES = 500
 TIMEOUT = 45
+MAX_PAGES = 10000
 
-IPTV_LOGO = (
-    "https://raw.githubusercontent.com/"
-    "Mrbotrx/Mrbotrx/refs/heads/main/IPTV_LINKS_LOGO.jpg"
-)
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 DeepToPlay-Playlist-Generator",
+    "Accept": "application/json",
+}
 
-IPTV_VIDEO = (
-    "https://github.com/Mrbotrx/Mrbotrx/raw/"
-    "refs/heads/main/IPTV_LINKS_VIDEO.mp4"
-)
-
-FACEBOOK = "https://www.facebook.com/kallyan.biswas.29"
-
-TELEGRAM = "https://t.me/iptvlinksm3u8"
-
-TELEGRAM_GROUP = "https://t.me/+3jQXyzee8EBiMjE1"
-
-NOTICE = "সব সময় app এ কাজ চলছে আরো ভালো কিছু পাবেন।"
+if API_TOKEN:
+    HEADERS["Authorization"] = f"Bearer {API_TOKEN}"
 
 
-# ============================================================
+# =====================================================
 # LOGGING
-# ============================================================
+# =====================================================
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s | %(levelname)s | %(message)s"
 )
 
-log = logging.getLogger("KB-DEEPTO")
+log = logging.getLogger("DEEPTO")
 
 
-# ============================================================
-# HTTP SESSION
-# ============================================================
+# =====================================================
+# SESSION
+# =====================================================
 
 session = requests.Session()
-
-session.headers.update({
-    "User-Agent": "KB-DeepToPlay-Generator/4.0",
-    "Accept": "application/json",
-    "Connection": "keep-alive"
-})
-
-if API_TOKEN:
-    session.headers["Authorization"] = (
-        f"Bearer {API_TOKEN}"
-    )
-
-
-# ============================================================
-# GLOBAL
-# ============================================================
+session.headers.update(HEADERS)
 
 CHANNELS = []
-
-SEEN_URLS = set()
-
-SEEN_CONTENT = set()
-
+SEEN_STREAMS = set()
 SEEN_PAGES = set()
 
-STATS = {
-    "pages": 0,
-    "sections": 0,
-    "items": 0,
-    "clips": 0,
-    "duplicates": 0,
-    "invalid": 0,
-    "hls": 0,
-    "mp4": 0
-}
 
-
-# ============================================================
-# CLEANER
-# ============================================================
-
-def clean(value):
-
-    if value is None:
-        return ""
-
-    if isinstance(value, (dict, list)):
-        return json.dumps(
-            value,
-            ensure_ascii=False
-        )
-
-    return str(value).strip()
-
+# =====================================================
+# URL HELPERS
+# =====================================================
 
 def normalize_url(value):
 
@@ -128,96 +65,86 @@ def normalize_url(value):
 
     value = value.strip()
 
-    match = re.search(
-        r"\]\((https?://[^)]+)\)",
-        value
-    )
+    # Markdown URL support
+    match = re.search(r"https?://[^\s)\]]+", value)
 
     if match:
-        value = match.group(1)
+        value = match.group(0)
 
-    return value.strip()
+    value = value.strip('"\' ')
+
+    return value
 
 
-def valid_url(value):
+def is_media_url(url):
 
-    if not value:
+    url = normalize_url(url)
+
+    if not url.startswith(("http://", "https://")):
         return False
-
-    parsed = urlparse(value)
-
-    return (
-        parsed.scheme in ("http", "https")
-        and bool(parsed.netloc)
-    )
-
-
-# ============================================================
-# MEDIA VALIDATION
-# ============================================================
-
-def media_type(url):
-
-    if not valid_url(url):
-        return ""
 
     path = urlparse(url).path.lower()
 
-    if path.endswith(".m3u8"):
-        return "HLS"
+    extensions = (
+        ".m3u8",
+        ".mp4",
+        ".m4v",
+        ".mpd",
+    )
 
-    if path.endswith(".mp4"):
-        return "MP4"
-
-    if path.endswith(".m4v"):
-        return "MP4"
-
-    if path.endswith(".mpd"):
-        return "DASH"
-
-    return ""
+    return any(path.endswith(ext) for ext in extensions)
 
 
-# ============================================================
-# IMAGE FIELDS
-# ============================================================
+# =====================================================
+# MEDIA EXTRACTION
+# =====================================================
 
-IMAGE_FIELDS = [
-    "lg_image",
-    "sm_image",
-    "tv_cover",
-    "thumbnail_background",
-    "poster_background",
-    "thumbnail",
-    "thumbnail2",
-    "poster",
-    "poster2",
-    "poster_animated",
-    "mnemonic",
-    "gif"
-]
+MEDIA_KEYS = {
+    "url",
+    "video_url",
+    "stream_url",
+    "hls_url",
+    "playback_url",
+    "manifest_url",
+    "file_url",
+    "source_url",
+    "download_url",
+}
 
 
-def extract_logo(item):
+def extract_media(data, results=None):
 
-    if not isinstance(item, dict):
-        return ""
+    if results is None:
+        results = []
 
-    for field in IMAGE_FIELDS:
+    if isinstance(data, dict):
 
-        value = normalize_url(
-            item.get(field)
-        )
+        for key, value in data.items():
 
-        if valid_url(value):
-            return value
+            key_lower = str(key).lower()
 
-    return ""
+            if key_lower in MEDIA_KEYS:
+
+                url = normalize_url(value)
+
+                if is_media_url(url):
+                    results.append(url)
+
+            elif isinstance(value, (dict, list)):
+
+                extract_media(value, results)
+
+    elif isinstance(data, list):
+
+        for item in data:
+            extract_media(item, results)
+
+    return list(dict.fromkeys(results))
 
 
-# ============================================================
-# COMPLETE METADATA
-# ============================================================
+# =====================================================
+# METADATA
+# =====================================================
 
 def get_metadata(item):
 
@@ -226,174 +153,47 @@ def get_metadata(item):
     if not isinstance(content, dict):
         content = {}
 
-    return {
-        "id": item.get("id"),
+    metadata = {
+        "title": item.get("title") or content.get("title", "Unknown"),
+        "content_type": item.get("content_type", ""),
+        "type": content.get("type", ""),
+        "slug": content.get("slug", ""),
+        "language": content.get("language", ""),
+        "description": content.get("description", ""),
+        "route_uri": content.get("route_uri", ""),
+        "release_date": content.get("release_date", ""),
+        "publish_date": content.get("publish_date", ""),
+        "content_access": content.get("content_access", ""),
+        "duration": content.get("duration", ""),
+        "episode_number": content.get("episode_number", ""),
+        "series_id": content.get("series_id", ""),
+        "season_id": content.get("season_id", ""),
 
-        "title": item.get("title"),
-
-        "classname": item.get("classname"),
-
-        "route_uri": item.get("route_uri"),
-
-        "content_id": item.get("content_id"),
-
-        "content_type": item.get("content_type"),
-
-        "template": item.get("template"),
-
-        "feature_clip": item.get("feature_clip"),
-
-        "content": content,
-
-        "all_images": {
-            field: (
-                content.get(field)
-                or item.get(field)
-            )
-            for field in IMAGE_FIELDS
+        # Keep all image fields
+        "images": {
+            "tv_cover": content.get("tv_cover"),
+            "thumbnail_background": content.get("thumbnail_background"),
+            "poster_background": content.get("poster_background"),
+            "thumbnail": content.get("thumbnail"),
+            "poster": content.get("poster"),
+            "mnemonic": content.get("mnemonic"),
         },
 
-        "description": content.get("description"),
-
-        "language": content.get("language"),
-
-        "release_date": content.get("release_date"),
-
-        "publish_date": content.get("publish_date"),
-
-        "duration": content.get("duration"),
-
-        "type": content.get("type"),
-
-        "slug": content.get("slug"),
-
-        "episode_number": content.get("episode_number"),
-
-        "season_id": content.get("season_id"),
-
-        "series_id": content.get("series_id"),
-
-        "subtitles": content.get("subtitles", []),
-
-        "clips": content.get("clips", []),
-
-        "sprite": content.get("sprite"),
-
-        "access_control": content.get("access_control"),
-
-        "content_access": content.get("content_access"),
-
-        "content_access_label": content.get(
-            "content_access_label"
-        ),
-
-        "ad_campaign": content.get("ad_campaign"),
-
-        "original_api_item": item
+        # Keep full original content
+        "original_content": content,
     }
 
-
-# ============================================================
-# RECURSIVE MEDIA EXTRACTION
-# ============================================================
-
-MEDIA_KEYS = {
-    "url",
-    "video_url",
-    "stream_url",
-    "hls_url",
-    "playback_url",
-    "manifest_url"
-}
+    return metadata
 
 
-def extract_media(data):
-
-    found = []
-
-    if isinstance(data, dict):
-
-        for key, value in data.items():
-
-            if key.lower() in MEDIA_KEYS:
-
-                url = normalize_url(value)
-
-                if media_type(url):
-                    found.append(url)
-
-            elif isinstance(value, (dict, list)):
-
-                found.extend(
-                    extract_media(value)
-                )
-
-    elif isinstance(data, list):
-
-        for item in data:
-
-            found.extend(
-                extract_media(item)
-            )
-
-    return list(dict.fromkeys(found))
-
-
-# ============================================================
-# ADD CONTENT
-# ============================================================
-
-def add_content(title, url, logo, metadata):
-
-    global CHANNELS
-
-    url = normalize_url(url)
-
-    kind = media_type(url)
-
-    if not kind:
-
-        STATS["invalid"] += 1
-        return
-
-    if url in SEEN_URLS:
-
-        STATS["duplicates"] += 1
-        return
-
-    SEEN_URLS.add(url)
-
-    if kind == "HLS":
-        STATS["hls"] += 1
-
-    elif kind == "MP4":
-        STATS["mp4"] += 1
-
-    CHANNELS.append({
-        "title": clean(title),
-        "url": url,
-        "logo": logo,
-        "type": kind,
-        "metadata": metadata
-    })
-
-    log.info(
-        "ADDED [%s]: %s",
-        kind,
-        title
-    )
-
-
-# ============================================================
-# PROCESS API ITEM
-# ============================================================
+# =====================================================
+# PROCESS ITEM
+# =====================================================
 
 def process_item(item):
 
     if not isinstance(item, dict):
         return
-
-    STATS["items"] += 1
 
     content = item.get("content", {})
 
@@ -401,345 +201,276 @@ def process_item(item):
         content = {}
 
     title = (
-        clean(content.get("title"))
-        or clean(item.get("title"))
-        or "Unknown Content"
-    )
-
-    content_id = (
-        str(item.get("content_id") or "")
-        or str(item.get("id") or "")
-    )
-
-    if content_id:
-        SEEN_CONTENT.add(content_id)
-
-    logo = (
-        extract_logo(content)
-        or extract_logo(item)
+        item.get("title")
+        or content.get("title")
+        or "Unknown"
     )
 
     metadata = get_metadata(item)
 
-    # Main video URLs
-    urls = extract_media(item)
+    media_urls = []
 
-    for url in urls:
+    # Main content media
+    media_urls.extend(extract_media(content))
 
-        add_content(
-            title,
-            url,
-            logo,
-            metadata
-        )
-
-    # Clips
+    # Clips / trailers
     clips = content.get("clips", [])
 
     if isinstance(clips, list):
 
         for clip in clips:
 
-            if not isinstance(clip, dict):
+            media_urls.extend(extract_media(clip))
+
+    # Direct item media
+    media_urls.extend(extract_media(item))
+
+    media_urls = list(dict.fromkeys(media_urls))
+
+    for stream_url in media_urls:
+
+        if stream_url in SEEN_STREAMS:
+            continue
+
+        if not is_media_url(stream_url):
+            continue
+
+        SEEN_STREAMS.add(stream_url)
+
+        CHANNELS.append({
+            "title": title,
+            "url": stream_url,
+            "metadata": metadata,
+        })
+
+        log.info("FOUND: %s", title)
+
+
+# =====================================================
+# FIND SECTIONS
+# =====================================================
+
+def find_sections(data):
+
+    found = []
+
+    if isinstance(data, dict):
+
+        sections = data.get("sections")
+
+        if isinstance(sections, list):
+            found.extend(sections)
+
+        for key, value in data.items():
+
+            if key == "sections":
                 continue
 
-            STATS["clips"] += 1
+            if isinstance(value, (dict, list)):
+                found.extend(find_sections(value))
 
-            clip_title = (
-                clean(clip.get("title"))
-                or title
-            )
+    elif isinstance(data, list):
 
-            clip_url = normalize_url(
-                clip.get("url")
-            )
+        for item in data:
+            found.extend(find_sections(item))
 
-            clip_metadata = {
-                **metadata,
-                "clip": clip
-            }
-
-            add_content(
-                clip_title,
-                clip_url,
-                logo,
-                clip_metadata
-            )
+    return found
 
 
-# ============================================================
-# PROCESS SECTIONS
-# ============================================================
+# =====================================================
+# SCAN ALL ITEMS
+# =====================================================
 
-def process_response(data):
+def scan_sections(data):
 
-    if not isinstance(data, dict):
-        return
-
-    sections = data.get("sections", [])
-
-    if not isinstance(sections, list):
-        return
+    sections = find_sections(data)
 
     for section in sections:
 
         if not isinstance(section, dict):
             continue
 
-        STATS["sections"] += 1
-
-        section_title = clean(
-            section.get("title")
-        )
-
-        log.info(
-            "SECTION: %s",
-            section_title
-        )
-
         items = section.get("items", [])
 
-        if isinstance(items, list):
+        if not isinstance(items, list):
+            continue
 
-            for item in items:
-                process_item(item)
-
-
-# ============================================================
-# PAGINATION
-# ============================================================
-
-def get_next_url(data, current_url):
-
-    if not isinstance(data, dict):
-        return None
-
-    paginator = data.get(
-        "sections_paginator",
-        {}
-    )
-
-    if not isinstance(paginator, dict):
-        paginator = {}
-
-    links = paginator.get("links", {})
-
-    if not isinstance(links, dict):
-        links = {}
-
-    next_url = (
-        links.get("next")
-        or paginator.get("next_page_url")
-    )
-
-    if not next_url:
-        return None
-
-    next_url = urljoin(
-        current_url,
-        str(next_url)
-    )
-
-    return next_url
-
-
-# ============================================================
-# API FETCH
-# ============================================================
-
-def fetch_api():
-
-    if not API_URL:
-
-        raise RuntimeError(
-            "DEEPTO_API_URL Secret is missing."
+        log.info(
+            "SECTION: %s | ITEMS: %s",
+            section.get("title", "Unknown"),
+            len(items)
         )
 
-    current_url = API_URL
+        for item in items:
+            process_item(item)
 
-    for page in range(1, MAX_PAGES + 1):
 
-        if not current_url:
-            break
+# =====================================================
+# FIND NEXT PAGINATION URLS
+# =====================================================
 
-        if current_url in SEEN_PAGES:
+def find_next_urls(data, results=None):
 
-            log.warning(
-                "Duplicate pagination detected."
+    if results is None:
+        results = []
+
+    if isinstance(data, dict):
+
+        for key, value in data.items():
+
+            key_lower = str(key).lower()
+
+            if key_lower == "next":
+
+                # next can be a URL string
+                if isinstance(value, str):
+
+                    url = normalize_url(value)
+
+                    if url.startswith(("http://", "https://")):
+                        results.append(url)
+
+                # next can also be an object
+                elif isinstance(value, dict):
+
+                    results.extend(
+                        find_next_urls(value)
+                    )
+
+            elif isinstance(value, (dict, list)):
+
+                results.extend(
+                    find_next_urls(value)
+                )
+
+    elif isinstance(data, list):
+
+        for item in data:
+
+            results.extend(
+                find_next_urls(item)
             )
 
-            break
+    return list(dict.fromkeys(results))
+
+
+# =====================================================
+# FETCH API PAGE
+# =====================================================
+
+def fetch_page(url):
+
+    log.info("FETCHING: %s", url)
+
+    response = session.get(
+        url,
+        timeout=TIMEOUT
+    )
+
+    response.raise_for_status()
+
+    try:
+        return response.json()
+
+    except ValueError:
+
+        log.error("API DID NOT RETURN VALID JSON")
+
+        raise RuntimeError(
+            "Invalid JSON response from API"
+        )
+
+
+# =====================================================
+# FETCH ALL PAGINATION
+# =====================================================
+
+def fetch_all_pages():
+
+    if not API_URL:
+        raise RuntimeError(
+            "DEEPTO_API_URL GitHub Secret is missing"
+        )
+
+    queue = deque([API_URL])
+
+    page_number = 0
+
+    while queue and page_number < MAX_PAGES:
+
+        current_url = queue.popleft()
+
+        if current_url in SEEN_PAGES:
+            continue
 
         SEEN_PAGES.add(current_url)
 
+        page_number += 1
+
         log.info(
-            "FETCHING PAGE: %s",
-            page
+            "========== PAGE %s ==========",
+            page_number
         )
 
-        response = session.get(
-            current_url,
-            timeout=TIMEOUT
-        )
+        data = fetch_page(current_url)
 
-        response.raise_for_status()
+        if isinstance(data, dict):
 
-        try:
-            data = response.json()
-
-        except ValueError:
-
-            raise RuntimeError(
-                "Invalid JSON response from API."
+            log.info(
+                "API ROOT KEYS: %s",
+                list(data.keys())
             )
 
-        STATS["pages"] += 1
+        # Scan all sections and items
+        before = len(CHANNELS)
 
-        process_response(data)
+        scan_sections(data)
 
-        current_url = get_next_url(
-            data,
-            current_url
-        )
+        after = len(CHANNELS)
 
         log.info(
-            "PAGE %s COMPLETE | CONTENT %s",
-            page,
-            len(CHANNELS)
+            "PAGE %s COMPLETE | NEW CONTENT: %s | TOTAL: %s",
+            page_number,
+            after - before,
+            after
         )
 
-        time.sleep(0.3)
+        # Find every next pagination URL
+        next_urls = find_next_urls(data)
 
-    if STATS["pages"] == 0:
+        for next_url in next_urls:
 
-        raise RuntimeError(
-            "No API pages received."
+            if next_url not in SEEN_PAGES:
+                queue.append(next_url)
+
+        log.info(
+            "NEXT LINKS FOUND: %s",
+            len(next_urls)
         )
 
+    if queue:
 
-# ============================================================
-# HEADER
-# ============================================================
+        log.warning(
+            "MAX PAGE LIMIT REACHED: %s",
+            MAX_PAGES
+        )
 
-def build_header():
-
-    return [
-        "#EXTM3U",
-
-        "# =====================================",
-
-        "# KB DEEPToPLAY",
-
-        "# MADE BY : KALLYAN BISWAS",
-
-        f"# FACEBOOK : {FACEBOOK}",
-
-        f"# TELEGRAM : {TELEGRAM}",
-
-        f"# TELEGRAM GROUP : {TELEGRAM_GROUP}",
-
-        f"# NOTICE : {NOTICE}",
-
-        f"# TOTAL CONTENT : {len(CHANNELS)}",
-
-        "# =====================================",
-
-        ""
-    ]
-
-
-# ============================================================
-# PERMANENT CHANNEL
-# ============================================================
-
-def permanent_channel():
-
-    return [
-        '#EXTINF:-1 tvg-id="" '
-        'tvg-name="IPTV LINKS" '
-        f'tvg-logo="{IPTV_LOGO}" '
-        'group-title="IPTV",IPTV LINKS',
-
-        IPTV_VIDEO,
-
-        ""
-    ]
-
-
-# ============================================================
-# METADATA ENCODING
-# ============================================================
-
-def encode_metadata(metadata):
-
-    raw = json.dumps(
-        metadata,
-        ensure_ascii=False,
-        separators=(",", ":"),
-        default=str
+    log.info(
+        "ALL PAGES SCANNED: %s",
+        page_number
     )
 
-    return base64.b64encode(
-        raw.encode("utf-8")
-    ).decode("ascii")
 
-
-# ============================================================
-# EXPORT PLAYLIST
-# ============================================================
+# =====================================================
+# EXPORT M3U
+# =====================================================
 
 def export_playlist():
 
-    directory = os.path.dirname(
-        OUTPUT_FILE
-    )
-
     os.makedirs(
-        directory,
+        os.path.dirname(OUTPUT_FILE),
         exist_ok=True
     )
-
-    lines = build_header()
-
-    lines.extend(
-        permanent_channel()
-    )
-
-    for channel in CHANNELS:
-
-        title = channel["title"]
-
-        title = title.replace('"', "'")
-
-        title = title.replace("\n", " ")
-
-        logo = channel["logo"].replace(
-            '"', "%22"
-        )
-
-        metadata = encode_metadata(
-            channel["metadata"]
-        )
-
-        lines.append(
-            f'#EXTINF:-1 '
-            f'tvg-name="{title}" '
-            f'tvg-logo="{logo}" '
-            f'group-title="DEEPTO PLAY",'
-            f'{title}'
-        )
-
-        # Standard player-compatible URL immediately follows EXTINF.
-        lines.append(
-            channel["url"]
-        )
-
-        # Complete original API metadata.
-        lines.append(
-            "#KB-METADATA:" + metadata
-        )
-
-        lines.append("")
 
     with open(
         OUTPUT_FILE,
@@ -747,84 +478,83 @@ def export_playlist():
         encoding="utf-8"
     ) as file:
 
+        file.write("#EXTM3U\n")
+
+        # Permanent first channel
         file.write(
-            "\n".join(lines)
+            '#EXTINF:-1 tvg-id="" tvg-name="IPTV LINKS" '
+            'tvg-logo="https://raw.githubusercontent.com/'
+            'Mrbotrx/Mrbotrx/refs/heads/main/IPTV_LINKS_LOGO.jpg" '
+            'group-title="IPTV",IPTV LINKS\n'
         )
 
-        file.write("\n")
-
-    log.info(
-        "PLAYLIST SAVED: %s",
-        OUTPUT_FILE
-    )
-
-
-# ============================================================
-# STATISTICS
-# ============================================================
-
-def show_statistics():
-
-    print("\n")
-    print("=" * 50)
-
-    print("KB DEEPToPLAY GENERATOR")
-
-    print("=" * 50)
-
-    for key, value in STATS.items():
-
-        print(
-            f"{key.upper():20}: {value}"
+        file.write(
+            "https://github.com/Mrbotrx/Mrbotrx/raw/refs/heads/main/"
+            "IPTV_LINKS_VIDEO.mp4\n"
         )
 
-    print(
-        f"{'TOTAL CONTENT':20}: {len(CHANNELS)}"
-    )
+        for channel in CHANNELS:
 
-    print(
-        f"{'OUTPUT':20}: {OUTPUT_FILE}"
-    )
+            title = str(channel["title"])
 
-    print("=" * 50)
+            title = title.replace("\n", " ").replace(",", " ")
+
+            metadata_json = json.dumps(
+                channel["metadata"],
+                ensure_ascii=False
+            )
+
+            metadata_encoded = base64.b64encode(
+                metadata_json.encode("utf-8")
+            ).decode("ascii")
+
+            file.write(
+                f'#EXTINF:-1 group-title="DeepToPlay",{title}\n'
+            )
+
+            file.write(
+                channel["url"] + "\n"
+            )
+
+            # Complete metadata, including all image fields
+            file.write(
+                "#KB-METADATA:" + metadata_encoded + "\n"
+            )
+
+    log.info("PLAYLIST EXPORTED: %s", OUTPUT_FILE)
+
+    log.info("TOTAL CHANNELS: %s", len(CHANNELS))
 
 
-# ============================================================
+# =====================================================
 # MAIN
-# ============================================================
+# =====================================================
 
 def main():
 
-    print("\n")
-    print("KB DEEPToPLAY ADVANCED GENERATOR")
-    print("MADE BY : KALLYAN BISWAS")
-    print("-" * 50)
+    log.info("DEEPTO PLAY GENERATOR STARTED")
 
-    fetch_api()
+    fetch_all_pages()
 
     if not CHANNELS:
 
         raise RuntimeError(
-            "No playable media found."
+            "No playable media found. "
+            "Check API structure and media URL fields."
         )
 
     export_playlist()
 
-    show_statistics()
-
-    print("\nGENERATION SUCCESS!")
+    log.info("GENERATOR SUCCESS")
 
 
 if __name__ == "__main__":
 
     try:
-
         main()
 
     except Exception:
 
-        log.exception(
-            "GENERATOR FAILED"
-        )
+        log.exception("GENERATOR FAILED")
 
-        sys.exit(1)
+        raiseraise
