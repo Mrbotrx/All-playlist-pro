@@ -1,0 +1,16 @@
+[
+  {
+    "title": "My Movie",
+    "logo": "https://example.com/poster.jpg",
+    "url": "https://example.com/my-movie.m3u8",
+    "subtitle": "",
+    "group": "Movies"
+  },
+  {
+    "title": "My MP4 Video",
+    "logo": "https://example.com/poster2.jpg",
+    "url": "https://example.com/video.mp4",
+    "subtitle": "https://example.com/subtitle.vtt",
+    "group": "Movies"
+  }
+]
