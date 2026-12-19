@@ -18,10 +18,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+
   generate:
+
     runs-on: ubuntu-latest
 
     steps:
+
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -30,17 +33,18 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Requests
+      - name: Install Dependencies
         run: pip install requests
 
-      - name: Run Generator
+      - name: Generate
         env:
           DEEPTO_API_URL: ${{ secrets.DEEPTO_API_URL }}
           DEEPTO_API_TOKEN: ${{ secrets.DEEPTO_API_TOKEN }}
         run: python scripts/deeptoplay_generator.py
 
-      - name: Commit Changes
+      - name: Push Updates
         run: |
+
           git config user.name "KB PLAYLIST BOT"
           git config user.email "actions@users.noreply.github.com"
 
@@ -50,5 +54,5 @@ jobs:
             git commit -m "Update DeeptoPlay catalog"
             git push
           else
-            echo "No changes"
+            echo "Nothing to update"
           fi
