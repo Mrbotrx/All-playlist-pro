@@ -1,11 +1,11 @@
 ================================
        KBPRO TVBOX REPORT
 ================================
-Updated: 2026-12-19 15:16 UTC
-API Channels: 1640
-Working Channels: 1101
-Dead Channels: 537
-Total Playlist: 1102
+Updated: 2026-12-20 02:39 UTC
+API Channels: 1637
+Working Channels: 1103
+Dead Channels: 532
+Total Playlist: 1104
 
 ---------- DEAD CHANNELS ----------
 
@@ -59,27 +59,27 @@ Total Playlist: 1102
 048. Asianet Movies HD (1080p)
 049. Aspark TV [paid]
 050. Assam Talks [paid]
-051. Atn Music
-052. Atn News
-053. Aur Life
-054. Azan TV
-055. B4u Bhojpuri Plus
-056. B4u Bhojpuri Plus (1080p)
-057. B4u Hitz [paid]
-058. B4u Kadak (1080p)
-059. B4u Kadak (1080p) [not 24/7]
-060. B4u Kadak [paid]
-061. B4u Movies (1080p)
-062. B4u Movies (1080p) [geo-blocked]
-063. B4u Movies (720p)
-064. B4u Movies Apac
-065. B4u Movies Apac (720p)
-066. B4u Movies India (1080p)
-067. B4u Music
-068. B4u Music (1080p)
-069. B4u Music [paid]
-070. B4u Music Apac (720p)
-071. Bahrain Sports 2 [paid]
+051. Atn Bangla
+052. Atn Music
+053. Atn News
+054. Aur Life
+055. Australia Vs New Zealand - 2nd Test - New Zealand Tour Of Australia 2026/27 - Server 1
+056. Australia Vs New Zealand - 2nd Test - New Zealand Tour Of Australia 2026/27 - Server 2
+057. B4u Bhojpuri Plus
+058. B4u Bhojpuri Plus (1080p)
+059. B4u Hitz [paid]
+060. B4u Kadak (1080p)
+061. B4u Kadak (1080p) [not 24/7]
+062. B4u Movies (1080p)
+063. B4u Movies (1080p) [geo-blocked]
+064. B4u Movies (720p)
+065. B4u Movies Apac
+066. B4u Movies Apac (720p)
+067. B4u Movies India (1080p)
+068. B4u Music
+069. B4u Music (1080p)
+070. B4u Music [paid]
+071. B4u Music Apac (720p)
 072. Balle Balle (1080p)
 073. Bangla TV
 074. Bangla Vision
@@ -89,259 +89,259 @@ Total Playlist: 1102
 078. Bein Sports 1 [paid]
 079. Bek TV Sports
 080. Bflix Movies (576p)
-081. Bhojpuri Cinema (720p)
-082. Big Magic (576p)
-083. Bijoy TV
-084. Biswa Bangla 24
-085. Bleav Football [paid]
-086. Boishakhi TV
-087. Bol Entertainment (1080p)
-088. Bollywood
-089. Box Cinema (1080p)
-090. Bravo [paid]
-091. Brio TV (576p)
-092. Bs Film
-093. Btv National (1080p)
-094. Btv National HD [paid]
-095. Btv News [paid]
-096. Btv Shangshad
-097. Btv World (1080p)
-098. Btv World [paid]
-099. Buddystar HD
-100. Captain (576p)
-101. Cartoon Network HD +
-102. Cbs TV [paid]
-103. Cc Net
-104. Ccv
-105. Cgtn
-106. Cgtn Documentary [paid]
-107. Channel 1
-108. Channel 24
-109. Channel 24 [paid]
-110. Channel I HD
-111. Channel News Asia
-112. Channel S
-113. Channel Win [paid]
-114. Cineedge HD
-115. Cmac TV [paid]
-116. Cn Plus HD
-117. Cnn
-118. Colors (576p)
-119. Colors Bangla (576p)
-120. Colors Bangla [paid]
-121. Colors Bangla Cinema
-122. Colors Bangla HD (1080p)
-123. Colors Cineplex Bollywood (576p)
-124. Colors Cineplex HD (1080p)
-125. Colors Cineplex Superhits (576p)
-126. Colors Gujarati (1080p)
-127. Colors Gujarati Cinema (360p)
-128. Colors Gujarati Cinema (576p)
-129. Colors HD (1080p)
-130. Colors Infinity (576p)
-131. Colors Infinity HD (1080p)
-132. Colors Kannada (576p)
-133. Colors Kannada Cinema (576p)
-134. Colors Kannada HD (1080p)
-135. Colors Marathi (576p)
-136. Colors Marathi HD (1080p)
-137. Colors Super (1080p)
-138. Colors Tamil (576p)
-139. Colors Tamil HD (1080p)
-140. Comedy Central [paid]
-141. Crazy Ex
-142. Crimes
-143. Dabangg (576p)
-144. Dabangg [paid]
-145. Dangal 2 (720p)
-146. Dangal [paid]
-147. Dbc News HD
-148. Dd Malayalam (576p)
-149. Dd Sports
-150. Deewana HD (540p)
-151. Delicious
-152. Desh TV
-153. Dhamaal (576p) [geo-blocked]
-154. Dhamaal [paid]
-155. Dhoom Music Bangla [paid]
-156. Digi Sport 1
-157. Digi Sport 2
-158. Discovery Bangla
-159. Discovery Family
-160. Discovery HD
-161. Discovery HD [paid]
-162. Discovery Id
-163. Discovery Kids
-164. Discovery Science
-165. Discovery Turbo
-166. Disney Channel [paid]
-167. Disney Xd [paid]
-168. Dream Turk [paid]
-169. Dubai Sports 1 [paid]
-170. Dubai Sports 2 [paid]
-171. Dubai Sports 3 [paid]
-172. Dubai TV [paid]
-173. Duronto TV (720p)
-174. Dw
-175. E 24 (576p)
-176. Ekattor TV
-177. Ekattor TV (1080p)
-178. Ekhon TV
-179. Eleven Sports 1
-180. Eleven Sports 2
-181. Eleven Sports 3
-182. Eleven Sports 4
-183. Eman Channel [paid]
-184. Enter TV
-185. Enterr 10 Rangeela (1080p)
-186. Epic Bhojpuri (576p)
-187. Epic Music (576p)
-188. Epic Music (720p)
-189. Epic Parivar (576p)
-190. Epic TV (576p)
-191. Espn [paid]
-192. Etv Plus HD (1080p)
-193. Etv Telugu HD (1080p)
-194. Euro Sport 1 Romania
-195. Euro Sport 2 Romania
-196. Eurosport HD
-197. Express Entertainment
-198. Fakt Marathi
-199. Family Jr [paid]
-200. Fight Network
-201. Fighters
-202. Filmax
-203. Filmazia
-204. Flash Guys HD
-205. Flowers TV (576p)
-206. Fox Sports 1 [paid]
-207. Fox Sports 2 [paid]
-208. France 24
-209. Funny Junior HD
-210. Gazi TV
-211. Gazi TV [paid]
-212. Geo Ent [paid]
-213. Geo Kahani (576p)
-214. Global TV
-215. Golden Premier 2
-216. Goldmines 2
-217. Goldmines Action
-218. Goldmines Movies (720p)
-219. Green Entertainment
-220. Green TV
-221. Hbo 2 [paid]
-222. Hbo [paid]
-223. Hi Dost [paid]
-224. Hindi Khabar [paid]
-225. Hum Masala HD
-226. Hum Sitaray HD
-227. Hum TV [paid]
-228. Hum TV HD
-229. Ibtv Usa [paid]
-230. Independent TV
-231. India Vs Sri Lanka - 3rd ODI - Sri Lanka Tour Of India 2026 - Server 1
-232. India Vs Sri Lanka - 3rd ODI - Sri Lanka Tour Of India 2026 - Server 2
-233. Intelligence
-234. Investigation Discovery HD
-235. Iran Press [paid]
-236. Islamic TV
-237. J Movie (576p)
-238. Jalsha Movies
-239. Jamuna TV
-240. Janapriyam TV (480p)
-241. Jaya Max (576p)
-242. Jaya TV (1080p)
-243. Joy
-244. Jtv Bangla
-245. Jtv Classic
-246. K7 Keralam Channel
-247. Kairali Arabia
-248. Kalika TV
-249. Kanal1 Sport
-250. Kids Pang TV [paid]
-251. Kids Stars
-252. Kids TV [paid]
-253. Kids Zone
-254. Life Time [paid]
-255. Lucky Family
-256. Luxell HD
-257. Madani Channel Bangla
-258. Madani Channel English
-259. Mahaa Max
-260. Mahaa Max (1080p)
-261. Maiboli (720p)
-262. Manoranjan Movies (720p)
-263. Manoranjan Movies [paid]
-264. Manoranjan TV (720p)
-265. Marquee Sports Network
-266. Masala TV
-267. Mastiii (1080p)
-268. Mastiii (576p)
-269. Mastiii Music [paid]
-270. Match! Ultra
-271. Match4
-272. Max Movies (1080p)
-273. Max Music (1080p)
-274. Mazhavil Manorama HD (1080p)
-275. Mh 1 Music (720p)
-276. Mh One Movies
-277. Mi Musica Reggaeton
-278. Mi Musica Romantica
-279. Millennium TV [paid]
-280. Mix Hollywood
-281. Mnx (576p)
-282. Mohona TV
-283. More Then Sports TV [paid]
-284. Motorvision
-285. Movie Bangla
-286. Movies Now HD (1080p)
-287. Movies!
-288. Mtv (india) HD (720p)
-289. Mtv HD (1080p)
-290. Music India
-291. Music India [paid]
-292. N Vision
-293. Nagorik TV
-294. Nakshatra Digital TV (576p)
-295. News 1 India [paid]
-296. News 24 HD
-297. News India 24x7 [paid]
-298. News Time Bangla [paid]
-299. Nexus TV
-300. Nfl Network
-301. Nick Bangla
-302. Nikki
-303. Ntv
-304. Ntv Europe (576p)
-305. One Golf
-306. One TV (720p)
-307. Originals
-308. Oye Music
-309. Party Universe
-310. Pashto 1
-311. Peace TV Bangla HD [paid]
-312. Periyar Vision
-313. Pitaara TV [paid]
-314. Pk Sports
-315. Pl LIVE 1
-316. Pl LIVE 2
-317. Pl LIVE 3
-318. Play Entertainment
-319. Pogo
-320. Powran Media
-321. Pravah Picture HD (1080p)
-322. Ptc Punjabi (720p)
-323. Public Music (576p)
-324. Punjabi Beats HD (720p)
-325. Quran [paid]
-326. Quran TV (pakistan)
-327. R Plus [paid]
-328. Raj TV (1080p)
-329. Raj TV (576p)
-330. Rajdhani TV
-331. Real Madrid TV
-332. Republic Bangla [paid]
-333. Republic TV Bharat [paid]
+081. Bharat Samachar [paid]
+082. Bhi Channel
+083. Bhojpuri Cinema (720p)
+084. Big Magic (576p)
+085. Bijoy TV
+086. Biswa Bangla 24
+087. Bleav Football [paid]
+088. Boishakhi TV
+089. Bol Entertainment (1080p)
+090. Bollywood
+091. Box Cinema (1080p)
+092. Bravo [paid]
+093. Brio TV (576p)
+094. Bs Film
+095. Btv National (1080p)
+096. Btv National HD [paid]
+097. Btv News [paid]
+098. Btv Shangshad
+099. Btv World (1080p)
+100. Btv World [paid]
+101. Buddystar HD
+102. Captain (576p)
+103. Cartoon Network HD +
+104. Cbs TV [paid]
+105. Cc Net
+106. Ccv
+107. Cgtn
+108. Cgtn Documentary [paid]
+109. Channel 1
+110. Channel 16
+111. Channel 24
+112. Channel 24 [paid]
+113. Channel I HD
+114. Channel News Asia
+115. Channel S
+116. Channel Win [paid]
+117. Cineedge HD
+118. Cn Plus HD
+119. Cnn
+120. Colors (576p)
+121. Colors Bangla (576p)
+122. Colors Bangla [paid]
+123. Colors Bangla Cinema
+124. Colors Bangla HD (1080p)
+125. Colors Cineplex Bollywood (576p)
+126. Colors Cineplex HD (1080p)
+127. Colors Cineplex Superhits (576p)
+128. Colors Gujarati (1080p)
+129. Colors Gujarati Cinema (360p)
+130. Colors Gujarati Cinema (576p)
+131. Colors HD (1080p)
+132. Colors Infinity (576p)
+133. Colors Infinity HD (1080p)
+134. Colors Kannada (576p)
+135. Colors Kannada Cinema (576p)
+136. Colors Kannada HD (1080p)
+137. Colors Marathi (576p)
+138. Colors Marathi HD (1080p)
+139. Colors Super (1080p)
+140. Colors Tamil (576p)
+141. Colors Tamil HD (1080p)
+142. Comedy Central [paid]
+143. Crazy Ex
+144. Crimes
+145. Dabangg [paid]
+146. Dangal 2 (720p)
+147. Dangal 2 [paid]
+148. Dangal [paid]
+149. Dbc News HD
+150. Dd Malayalam (576p)
+151. Dd Sports
+152. Deewana HD (540p)
+153. Delicious
+154. Desh TV
+155. Dhamaal (576p) [geo-blocked]
+156. Dhamaal [paid]
+157. Dhoom Music Bangla [paid]
+158. Digi Sport 1
+159. Digi Sport 2
+160. Discovery Bangla
+161. Discovery Family
+162. Discovery HD
+163. Discovery HD [paid]
+164. Discovery Id
+165. Discovery Kids
+166. Discovery Science
+167. Discovery Turbo
+168. Disney Channel [paid]
+169. Disney Xd [paid]
+170. Dream Turk [paid]
+171. Dubai Sports 1 [paid]
+172. Dubai Sports 2 [paid]
+173. Dubai Sports 3 [paid]
+174. Dubai TV [paid]
+175. Duronto TV (720p)
+176. Dw
+177. E 24 (576p)
+178. Ekattor TV
+179. Ekattor TV (1080p)
+180. Ekhon TV
+181. Eleven Sports 1
+182. Eleven Sports 2
+183. Eleven Sports 3
+184. Eleven Sports 4
+185. Eman Channel [paid]
+186. Enter TV
+187. Enterr 10 Rangeela (1080p)
+188. Epic Bhojpuri (576p)
+189. Epic Music (576p)
+190. Epic Music (720p)
+191. Epic Parivar (576p)
+192. Epic TV (576p)
+193. Espn
+194. Espn [paid]
+195. Etv Plus HD (1080p)
+196. Etv Telugu HD (1080p)
+197. Euro Sport 1 Romania
+198. Euro Sport 2 Romania
+199. Eurosport HD
+200. Express Entertainment
+201. Fakt Marathi
+202. Family Jr [paid]
+203. Fight Network
+204. Fighters
+205. Filmax
+206. Filmazia
+207. Flash Guys HD
+208. Flowers TV (576p)
+209. Fox Sports 1 [paid]
+210. Fox Sports 2 [paid]
+211. France 24
+212. Funny Junior HD
+213. Gazi TV
+214. Gazi TV [paid]
+215. Geo Ent [paid]
+216. Geo Kahani (576p)
+217. Global TV
+218. Golden Premier 2
+219. Goldmines 2
+220. Goldmines Action
+221. Goldmines Bollywood [paid]
+222. Goldmines Movies (720p)
+223. Green Entertainment
+224. Green TV
+225. Hbo 2 [paid]
+226. Hbo [paid]
+227. Hi Dost [paid]
+228. Hindi Khabar [paid]
+229. Hum Masala HD
+230. Hum Sitaray HD
+231. Hum TV [paid]
+232. Hum TV HD
+233. Ibtv Usa [paid]
+234. Independent TV
+235. India Today [paid]
+236. Intelligence
+237. Investigation Discovery HD
+238. Iran Press [paid]
+239. Islamic TV
+240. J Movie (576p)
+241. Ja TV
+242. Jalsha Bangla Bd
+243. Jalsha Movies
+244. Jamuna TV
+245. Janapriyam TV (480p)
+246. Jaya Max (576p)
+247. Jaya TV (1080p)
+248. Joy
+249. K7 Keralam Channel
+250. Kairali Arabia
+251. Kalika TV
+252. Kanal1 Sport
+253. Khushboo [paid]
+254. Kids Pang TV [paid]
+255. Kids Stars
+256. Kids Zone
+257. Life Time [paid]
+258. Lucky Family
+259. Luxell HD
+260. Madani Channel Bangla
+261. Madani Channel English
+262. Mahaa Max
+263. Mahaa Max (1080p)
+264. Maiboli (720p)
+265. Manoranjan Movies (720p)
+266. Manoranjan Movies [paid]
+267. Manoranjan TV (720p)
+268. Marquee Sports Network
+269. Masala TV
+270. Mastiii (1080p)
+271. Mastiii (576p)
+272. Mastiii Music [paid]
+273. Match! Ultra
+274. Match4
+275. Max Movies (1080p)
+276. Max Music (1080p)
+277. Mazhavil Manorama HD (1080p)
+278. Me TV
+279. Mh 1 Music (720p)
+280. Mh One Movies
+281. Millennium TV [paid]
+282. Mix Hollywood
+283. Mnx (576p)
+284. Mohona TV
+285. More Then Sports TV [paid]
+286. Motorvision
+287. Movie Bangla
+288. Movies Now HD (1080p)
+289. Movies!
+290. Mrtv Sports
+291. Msl - Match Day 7 - Group Stage - Melbourne Super League Premiers 2026
+292. Mtv (india) HD (720p)
+293. Mtv HD (1080p)
+294. Music India
+295. Music India [paid]
+296. N Vision
+297. Nagorik TV
+298. Nakshatra Digital TV (576p)
+299. News 24 HD
+300. News India 24x7 [paid]
+301. News Time Bangla [paid]
+302. Nexus TV
+303. Nfl Network
+304. Nick Bangla
+305. Nikki
+306. Ntv
+307. Ntv Europe (576p)
+308. One Golf
+309. One TV (720p)
+310. Originals
+311. Oye Music
+312. Party Universe
+313. Pashto 1
+314. Peace TV Bangla HD [paid]
+315. Periyar Vision
+316. Pitaara TV [paid]
+317. Pk Sports
+318. Pl LIVE 1
+319. Pl LIVE 2
+320. Pl LIVE 3
+321. Play Entertainment
+322. Pogo
+323. Pravah Picture HD (1080p)
+324. Ptc Punjabi (720p)
+325. Public Music (576p)
+326. Quran [paid]
+327. Quran TV (pakistan)
+328. R Plus [paid]
+329. Raj TV (1080p)
+330. Raj TV (576p)
+331. Rajdhani TV
+332. Real Madrid TV
+333. Republic Bangla [paid]
 334. Revolt [paid]
 335. Romedy Now (1080p)
 336. Rplus Gold [paid]
@@ -358,194 +358,189 @@ Total Playlist: 1102
 347. Saudi Quran
 348. Saudi Sunnah
 349. Screem
-350. Sevilla Vs Racing Santander - Matchday 17 - Laliga 2026/27
-351. Sharjah Sports TV [paid]
-352. Shemaroo Filmi Gaane
-353. Shemaroo TV [paid]
-354. Shemaroo Umang (720p)
-355. Sidharth Gold (576p)
-356. Sidharth TV (576p)
-357. Silver Screen
-358. Sindh TV
-359. Siri Kannada
-360. Siri Kannada (576p)
-361. Sky Cinema Animation [paid]
-362. Sky News Weather [paid]
-363. Smarty
-364. Somoy TV
-365. Songdew TV (576p)
-366. Sony Aath
-367. Sony Aath (576p)
-368. Sony Aath [paid]
-369. Sony Bbc Earth HD
-370. Sony Entertainment
-371. Sony Entertainment Television (576p)
-372. Sony Entertainment Television HD
-373. Sony Max 1
-374. Sony Max 2
-375. Sony Max 2 (576p)
-376. Sony Max HD
-377. Sony Max HD (1080p)
-378. Sony Pal (576p)
-379. Sony Pix HD
-380. Sony Pix HD (1080p)
-381. Sony Sab (576p)
-382. Sony Sab HD
-383. Sony Sab HD (1080p)
-384. Sony Sports Ten 1
-385. Sony Sports Ten 2
-386. Sony Sports Ten 5
-387. Sony Ten Cricket
-388. Sony Ten Sports 1 HD
-389. Sony Ten Sports 2 HD
-390. Sony Ten Sports 5 HD
-391. Sony Yay!
-392. Sooriyan TV
-393. South Africa Vs England - 1st Test - England Tour Of South Africa 2026/27
-394. Spondon (1080p)
-395. Sport 2 (ukraine)
-396. Sportivnyy
-397. Sports Legends
-398. Sports Range
-399. Sportv [paid]
-400. Sr Music
-401. Star Bharat HD (1080p)
-402. Star Gold (576p)
-403. Star Gold 2 (576p)
-404. Star Gold 2 HD (1080p)
-405. Star Gold HD (1080p)
-406. Star Gold Romance (576p)
-407. Star Gold Select (576p)
-408. Star Gold Select HD (1080p)
-409. Star Gold Thrills (576p)
-410. Star Jalsha (576p)
-411. Star Jalsha HD (1080p)
-412. Star Jalsha HD (720p)
-413. Star Kiran (576p)
-414. Star Maa (576p)
-415. Star Maa Gold (576p)
-416. Star Maa HD (1080p)
-417. Star Maa Movies (576p)
-418. Star Maa Movies HD (1080p)
-419. Star Maa Music (576p)
-420. Star Movies (india) (576p)
-421. Star Movies (india) HD (1080p)
-422. Star Movies Select HD (1080p)
-423. Star News
-424. Star News [paid]
-425. Star Pravah (576p)
-426. Star Pravah HD (1080p)
-427. Star Sports 2
-428. Star Sports 3
-429. Star Sports Select 1
-430. Star Suvarna (576p)
-431. Star Suvarna Plus (576p)
-432. Star Tamil Television (360p)
-433. Star Utsav (576p)
-434. Star Utsav Movies (576p)
-435. Star Vijay (576p)
-436. Star Vijay HD (1080p)
-437. Starplus (india) (576p)
-438. Starplus (india) HD (1080p)
-439. Starplus HD (1080i)
-440. Starplus HD (1080p)
-441. Sun Surya
-442. Sun TV HD (1080p)
-443. Sunnah [paid]
-444. Superrix HD
-445. Suriyan TV (576p)
-446. Surya TV (1080p)
-447. Syfy TV [paid]
-448. T Sports HD
-449. Taaza TV [paid]
-450. Taqbeer [paid]
-451. Teen Nick [paid]
-452. Teleritmo
-453. Ten Cricket
-454. Ten Sports Pakistan
-455. Thanima
-456. Thanthi One
-457. Thanthi One (576p)
-458. The Film Detective
-459. Thunder
-460. Time TV Usa [paid]
-461. Tlc HD
-462. Trt World [paid]
-463. Trt World HD
-464. True Stories
-465. Tsn 1 [paid]
-466. Tsn 2 [paid]
-467. Tsn 3 [paid]
-468. TV One [paid]
-469. TV One Global
-470. Tv9 Bharatvarsh [paid]
-471. Uniques HD
-472. Untold Stories Of The E R
-473. Valencia Vs Espanyol - Matchday 17 - Laliga 2026/27
-474. Venus HD
-475. Vijay Super (576p)
-476. Vijay Super HD (1080p)
-477. Vijay Takkar (576p)
-478. Vision (india)
-479. Vissa TV
-480. Vissa TV (576p)
-481. Vtv Usa [paid]
-482. Vía X Sport
-483. Wah Punjabi (576p)
-484. Wc Match Recap
-485. Willow Sports 2 [paid]
-486. Willow TV [paid]
-487. Win+ Futbol
-488. World Muzzik [paid]
-489. Xite Hits
-490. Xite Just Chill
-491. Xite Reggae Vibes
-492. Yet Max (720p)
-493. Yet TV (720p)
-494. Yrf Music (1080p)
-495. Zee 24 Ghanta [paid]
-496. Zee Action
-497. Zee Anmol
-498. Zee Bangla
-499. Zee Bangla (576p)
-500. Zee Bangla Cinema
-501. Zee Bangla HD (1080p)
-502. Zee Bangla HD (720p)
-503. Zee Bangla Sonar (576p)
-504. Zee Bangla Sonar [paid]
-505. Zee Biskope (576p)
-506. Zee Bollymovies Australia (1080p) [geo-blocked]
-507. Zee Bollywood
-508. Zee Bollywood (580p)
-509. Zee Cafe
-510. Zee Cine Classic ᶠᴴᴰ
-511. Zee Cinema (576p)
-512. Zee Cinema (720p)
-513. Zee Cinema Apac (1080p) [geo-blocked]
-514. Zee Cinema HD
-515. Zee Cinema HD (1)
-516. Zee Cinema HD (1080p)
-517. Zee Cinema HD (2)
-518. Zee Cinemalu HD (1080p)
-519. Zee Comedy Nation ᶠᴴᴰ
-520. Zee Dil Se
-521. Zee Horror Nights
-522. Zee Keralam HD (1080p)
-523. Zee Marathi (576p)
-524. Zee Marathi HD (1080p)
-525. Zee Power HD (1080p)
-526. Zee Punjabi (576p)
-527. Zee Sarthak (576p)
-528. Zee South Flix
-529. Zee Talkies HD (1080p)
-530. Zee TV (576p)
-531. Zee TV HD
-532. Zee TV HD (1080p)
-533. Zee Yuva (576p)
-534. Zing
-535. Zing! (576p)
-536. Zoom Global (720p)
-537. Zoom TV [paid]
+350. Sharjah Sports TV [paid]
+351. Shemaroo Filmi Gaane
+352. Shemaroo Umang (720p)
+353. Sidharth Gold (576p)
+354. Sidharth TV (576p)
+355. Silver Screen
+356. Sindh TV
+357. Siri Kannada
+358. Siri Kannada (576p)
+359. Sky Cinema Animation [paid]
+360. Sky News Weather [paid]
+361. Smarty
+362. Somoy TV
+363. Songdew TV (576p)
+364. Sony Aath
+365. Sony Aath (576p)
+366. Sony Aath [paid]
+367. Sony Bbc Earth HD
+368. Sony Entertainment
+369. Sony Entertainment Television (576p)
+370. Sony Entertainment Television HD
+371. Sony Max 1
+372. Sony Max 2
+373. Sony Max 2 (576p)
+374. Sony Max HD
+375. Sony Max HD (1080p)
+376. Sony Pal (576p)
+377. Sony Pix HD
+378. Sony Pix HD (1080p)
+379. Sony Sab (576p)
+380. Sony Sab HD
+381. Sony Sab HD (1080p)
+382. Sony Sports Ten 1
+383. Sony Sports Ten 2
+384. Sony Sports Ten 5
+385. Sony Ten Cricket
+386. Sony Ten Sports 1 HD
+387. Sony Ten Sports 2 HD
+388. Sony Ten Sports 5 HD
+389. Sony Yay!
+390. Sooriyan TV
+391. Spondon (1080p)
+392. Sport 2 (ukraine)
+393. Sports Legends
+394. Sports Range
+395. Sportv [paid]
+396. Sr Music
+397. Star Bharat HD (1080p)
+398. Star Gold (576p)
+399. Star Gold 2 (576p)
+400. Star Gold 2 HD (1080p)
+401. Star Gold HD (1080p)
+402. Star Gold Romance (576p)
+403. Star Gold Select (576p)
+404. Star Gold Select HD (1080p)
+405. Star Gold Thrills (576p)
+406. Star Jalsha (576p)
+407. Star Jalsha HD (1080p)
+408. Star Jalsha HD (720p)
+409. Star Kiran (576p)
+410. Star Maa (576p)
+411. Star Maa Gold (576p)
+412. Star Maa HD (1080p)
+413. Star Maa Movies (576p)
+414. Star Maa Movies HD (1080p)
+415. Star Maa Music (576p)
+416. Star Movies (india) (576p)
+417. Star Movies (india) HD (1080p)
+418. Star Movies Select HD (1080p)
+419. Star News
+420. Star News [paid]
+421. Star Pravah (576p)
+422. Star Pravah HD (1080p)
+423. Star Sports 2
+424. Star Sports 3
+425. Star Sports Select 1
+426. Star Suvarna (576p)
+427. Star Suvarna Plus (576p)
+428. Star Tamil Television (360p)
+429. Star Utsav (576p)
+430. Star Utsav Movies (576p)
+431. Star Vijay (576p)
+432. Star Vijay HD (1080p)
+433. Starplus (india) (576p)
+434. Starplus (india) HD (1080p)
+435. Starplus HD (1080i)
+436. Starplus HD (1080p)
+437. Sun TV HD (1080p)
+438. Sunnah [paid]
+439. Superrix HD
+440. Suriyan TV (576p)
+441. Surya TV (1080p)
+442. Syfy TV [paid]
+443. T Sports HD
+444. Taaza TV [paid]
+445. Taqbeer [paid]
+446. Teen Nick [paid]
+447. Teleritmo
+448. Ten Cricket
+449. Ten Sports Pakistan
+450. Thanima
+451. Thanthi One
+452. Thanthi One (576p)
+453. The Film Detective
+454. Theq [paid]
+455. Thunder
+456. Time TV Usa [paid]
+457. Tlc HD
+458. Trt World [paid]
+459. Trt World HD
+460. True Stories
+461. Tsn 1 [paid]
+462. Tsn 2 [paid]
+463. Tsn 3 [paid]
+464. TV One [paid]
+465. TV One Global
+466. Tv9 Bharatvarsh [paid]
+467. Uniques HD
+468. Untold Stories Of The E R
+469. Venus HD
+470. Vijay Super (576p)
+471. Vijay Super HD (1080p)
+472. Vijay Takkar (576p)
+473. Vision (india)
+474. Vissa TV
+475. Vissa TV (576p)
+476. Vtv Usa [paid]
+477. Vía X Sport
+478. Wah Punjabi (576p)
+479. Wc Match Recap
+480. Willow Sports 2 [paid]
+481. Willow TV [paid]
+482. World Muzzik [paid]
+483. Xite Hits
+484. Xite Just Chill
+485. Xite Reggae Vibes
+486. Yet Max (720p)
+487. Yet TV (720p)
+488. Yrf Music (1080p)
+489. Zb Cinema
+490. Zee 24 Ghanta [paid]
+491. Zee Action
+492. Zee Anmol
+493. Zee Bangla
+494. Zee Bangla (576p)
+495. Zee Bangla Cinema
+496. Zee Bangla HD (1080p)
+497. Zee Bangla HD (720p)
+498. Zee Bangla Sonar (576p)
+499. Zee Bangla Sonar [paid]
+500. Zee Biskope (576p)
+501. Zee Bollymovies Australia (1080p) [geo-blocked]
+502. Zee Bollywood
+503. Zee Bollywood (580p)
+504. Zee Cafe
+505. Zee Cine Classic ᶠᴴᴰ
+506. Zee Cinema (576p)
+507. Zee Cinema (720p)
+508. Zee Cinema Apac (1080p) [geo-blocked]
+509. Zee Cinema HD
+510. Zee Cinema HD (1)
+511. Zee Cinema HD (1080p)
+512. Zee Cinema HD (2)
+513. Zee Cinemalu HD (1080p)
+514. Zee Comedy Nation ᶠᴴᴰ
+515. Zee Dil Se
+516. Zee Horror Nights
+517. Zee Keralam HD (1080p)
+518. Zee Marathi (576p)
+519. Zee Marathi HD (1080p)
+520. Zee Power HD (1080p)
+521. Zee Punjabi (576p)
+522. Zee Sarthak (576p)
+523. Zee South Flix
+524. Zee Talkies HD (1080p)
+525. Zee TV (576p)
+526. Zee TV HD
+527. Zee TV HD (1080p)
+528. Zee Yuva (576p)
+529. Zing
+530. Zing! (576p)
+531. Zoom Global (720p)
+532. Zoom TV [paid]
 
 ================================
 END REPORT
