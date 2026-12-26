@@ -1,11 +1,11 @@
 ================================
        KBPRO TVBOX REPORT
 ================================
-Updated: 2026-12-25 22:32 UTC
-API Channels: 1231
-Working Channels: 966
-Dead Channels: 263
-Total Playlist: 967
+Updated: 2026-12-26 03:38 UTC
+API Channels: 1233
+Working Channels: 969
+Dead Channels: 262
+Total Playlist: 970
 
 ---------- DEAD CHANNELS ----------
 
@@ -28,57 +28,57 @@ Total Playlist: 967
 017. Asianet Middle East
 018. Aspark TV [paid]
 019. Assam Talks [paid]
-020. Atn Bangla
-021. Atn Music
-022. Atn News
+020. Atn Music
+021. Atn News
+022. Australia Vs New Zealand - 3rd Test - New Zealand Tour Of Australia 2026/27
 023. B4u Hitz [paid]
-024. B4u Movies Apac
-025. B4u Music
-026. B4u Music [paid]
-027. Bangla TV
-028. Bangla Vision
-029. Bbc World
-030. Bein Sports
-031. Bein Sports 1
-032. Bein Sports 1 [paid]
-033. Bein Sports 2
-034. Bein Sports 3
-035. Bein Sports 4
-036. Bijoy TV
-037. Bleav Football [paid]
-038. Bravo [paid]
-039. Btv National HD [paid]
-040. Btv News [paid]
-041. Btv Shangshad
-042. Btv World [paid]
-043. Buddystar HD
-044. Cartoon Network HD +
-045. Cbs TV [paid]
-046. Ccv
-047. Cgtn
-048. Cgtn Documentary [paid]
-049. Channel 1
-050. Channel 16
-051. Channel 24
-052. Channel 9 [paid]
-053. Channel I HD
-054. Channel News Asia
-055. Channel S
-056. Channel Win [paid]
-057. Cineedge HD
-058. Cmac TV [paid]
-059. Cn Plus HD
-060. Cnn
-061. Colors Bangla [paid]
-062. Comedy Central [paid]
-063. Crazy Ex
-064. Dabangg [paid]
-065. Dangal 2 [paid]
-066. Dangal [paid]
-067. Dbc News HD
-068. Dd Sports
-069. Desh TV
-070. Desh TV [paid]
+024. B4u Kadak [paid]
+025. B4u Movies Apac
+026. B4u Music
+027. B4u Music [paid]
+028. Bangla TV
+029. Bangla Vision
+030. Bbc World
+031. Bein Sports
+032. Bein Sports 1
+033. Bein Sports 1 [paid]
+034. Bein Sports 2
+035. Bein Sports 3
+036. Bein Sports 4
+037. Bijoy TV
+038. Bleav Football [paid]
+039. Bravo [paid]
+040. Btv National HD [paid]
+041. Btv News [paid]
+042. Btv Shangshad
+043. Btv World [paid]
+044. Buddystar HD
+045. Cartoon Network HD +
+046. Cbs TV [paid]
+047. Ccv
+048. Cgtn
+049. Cgtn Documentary [paid]
+050. Channel 1
+051. Channel 16
+052. Channel 24
+053. Channel 9 [paid]
+054. Channel I HD
+055. Channel News Asia
+056. Channel S
+057. Channel Win [paid]
+058. Cineedge HD
+059. Cmac TV [paid]
+060. Cn Plus HD
+061. Cnn
+062. Colors Bangla [paid]
+063. Comedy Central [paid]
+064. Crazy Ex
+065. Dabangg [paid]
+066. Dangal 2 [paid]
+067. Dangal [paid]
+068. Dbc News HD
+069. Dd Sports
+070. Desh TV
 071. Dhamaal [paid]
 072. Dhoom Music Bangla [paid]
 073. Discovery Family
@@ -111,23 +111,23 @@ Total Playlist: 967
 100. Geo Ent [paid]
 101. Global TV
 102. Goldmines 2
-103. Green Entertainment
-104. Green TV
-105. Hbo 2 [paid]
-106. Hbo [paid]
-107. Hi Dost [paid]
-108. Hindi Khabar [paid]
-109. Hum Masala HD
-110. Hum Sitaray HD
-111. Hum TV [paid]
-112. Hum TV HD
-113. Ibtv Usa [paid]
-114. Independent TV
-115. Independent TV [paid]
-116. Investigation Discovery HD
-117. Iran Press [paid]
-118. Islamic TV
-119. Izzah TV
+103. Goldmines [paid]
+104. Goldmines Movies [paid]
+105. Green Entertainment
+106. Green TV
+107. Hbo 2 [paid]
+108. Hbo [paid]
+109. Hi Dost [paid]
+110. Hindi Khabar [paid]
+111. Hum Masala HD
+112. Hum Sitaray HD
+113. Hum TV [paid]
+114. Hum TV HD
+115. Ibtv Usa [paid]
+116. Independent TV
+117. Investigation Discovery HD
+118. Iran Press [paid]
+119. Islamic TV
 120. Ja TV
 121. Jalsha Bangla Bd
 122. Jalsha Movies
@@ -137,28 +137,28 @@ Total Playlist: 967
 126. Kerala Today TV
 127. Khushboo [paid]
 128. Kids Pang TV [paid]
-129. Kids TV [paid]
-130. Ktv Bangla
-131. Ktv Sport
-132. Ktv Sport Plus
-133. Life Time [paid]
-134. Madani Channel Bangla
-135. Mahaa Max
-136. Manoranjan Movies [paid]
-137. Manoranjan TV [paid]
-138. Marquee Sports Network
-139. Mastiii Music [paid]
-140. Mh One Movies
-141. Mi Musica Reggaeton
-142. Mi Musica Romantica
-143. Millennium TV [paid]
-144. Mix Hollywood
-145. Mohona TV
-146. More Then Sports TV [paid]
-147. Movie Bangla
-148. Music India
-149. Music India [paid]
-150. Nan TV
+129. Ktv Sport
+130. Ktv Sport Plus
+131. Life Time [paid]
+132. Madani Channel Bangla
+133. Mahaa Max
+134. Manoranjan Movies [paid]
+135. Manoranjan TV [paid]
+136. Marquee Sports Network
+137. Mastiii Music [paid]
+138. Mh One Movies
+139. Mi Musica Reggaeton
+140. Mi Musica Romantica
+141. Millennium TV [paid]
+142. Mix Hollywood
+143. Mohona TV
+144. More Then Sports TV [paid]
+145. Movie Bangla
+146. Msl - Qualifier 2 - Qualifier 2 - Melbourne Super League Premiers 2026
+147. Music India
+148. Music India [paid]
+149. Nan TV
+150. Network 10 [paid]
 151. News 24 HD
 152. News India 24x7 [paid]
 153. News Time Bangla [paid]
@@ -167,111 +167,110 @@ Total Playlist: 967
 156. Nick Bangla
 157. Nikki
 158. Ntv
-159. Oli TV
-160. Originals
-161. Party Universe
-162. Peace TV Bangla HD [paid]
-163. Pitaara TV [paid]
-164. Pl LIVE 1
-165. Pl LIVE 2
-166. Pl LIVE 3
-167. Pogo
-168. Quran [paid]
-169. R Plus [paid]
-170. Rajdhani TV
-171. Real Madrid TV
-172. Republic Bangla [paid]
-173. Revolt [paid]
-174. Roja Movies
-175. Rplus Gold [paid]
-176. Rtv Islam [paid]
-177. Rupshi Bangla [paid]
-178. Russia Today
-179. Sananda TV
-180. Sangeet Bangla
+159. Originals
+160. Party Universe
+161. Peace TV Bangla HD [paid]
+162. Pitaara TV [paid]
+163. Pl LIVE 1
+164. Pl LIVE 2
+165. Pl LIVE 3
+166. Pogo
+167. Quran [paid]
+168. R Plus [paid]
+169. Rajdhani TV
+170. Real Madrid TV
+171. Republic Bangla [paid]
+172. Revolt [paid]
+173. Roja Movies
+174. Rplus Gold [paid]
+175. Rtv Islam [paid]
+176. Rupshi Bangla [paid]
+177. Russia Today
+178. Sananda TV
+179. Sangeet Bangla
+180. Sangeet Bangla [paid]
 181. Saudi Quran
 182. Saudi Sunnah
 183. Semillitas TV
 184. Sharjah Sports TV [paid]
-185. Shikor TV Canada
-186. Sindh TV
-187. Siri Kannada
-188. Sky Cinema Animation [paid]
-189. Somoy TV
-190. Sony Aath
-191. Sony Aath [paid]
-192. Sony Bbc Earth HD
-193. Sony Entertainment
-194. Sony Entertainment Television HD
-195. Sony Max 2
-196. Sony Max HD
-197. Sony Pix HD
-198. Sony Sab HD
-199. Sony Sports Ten 1
-200. Sony Sports Ten 2
-201. Sony Sports Ten 5
-202. Sony Ten Cricket
-203. Sony Ten Sports 1 HD
-204. Sony Ten Sports 2 HD
-205. Sony Ten Sports 5 HD
-206. Sony Yay!
-207. Sports Legends
-208. Sports Range
-209. Sportv [paid]
-210. Sr Music
-211. Star Movies Select
-212. Star News [paid]
-213. Star Sports 2
-214. Sun Bangla
-215. Sun Surya
-216. Sunnah [paid]
-217. Swerve Sports
-218. Syfy TV [paid]
-219. T Sports HD
-220. Taaza TV [paid]
-221. Taqbeer [paid]
-222. Teen Nick [paid]
-223. Telecine Cult
-224. Telecine Fun
-225. Telecine Premium
-226. Telecine Touch
-227. Teleritmo
-228. Ten Cricket
-229. Thanthi One
-230. Tharun Movies
-231. Tigo Sports
-232. Time TV Usa [paid]
-233. Tlc HD
-234. Tnt Sports 1
-235. Trt World [paid]
-236. Trt World HD
-237. Tsn 1 [paid]
-238. Tsn 2 [paid]
-239. Tsn 3 [paid]
-240. TV One [paid]
-241. Tv9 Bharatvarsh [paid]
-242. Untold Stories Of The E R
-243. Vissa TV
-244. Vtv Usa [paid]
-245. Wc Match Recap
-246. Willow Extra
-247. Willow Sports 2 [paid]
-248. Willow TV [paid]
-249. Win+ Futbol
-250. World Muzzik [paid]
-251. Zainabia Channel
-252. Zee 24 Ghanta [paid]
-253. Zee Action
-254. Zee Anmol
-255. Zee Bangla Cinema
-256. Zee Bangla HD
-257. Zee Bangla Sonar [paid]
-258. Zee Bollywood
-259. Zee Cafe
-260. Zee Cinema HD
-261. Zee TV HD
-262. Zing
-263. Zoom TV [paid]
+185. Sindh TV
+186. Siri Kannada
+187. Sky Cinema Animation [paid]
+188. Somoy TV
+189. Sony Aath
+190. Sony Aath [paid]
+191. Sony Bbc Earth HD
+192. Sony Entertainment
+193. Sony Entertainment Television HD
+194. Sony Max 2
+195. Sony Max HD
+196. Sony Pix HD
+197. Sony Sab HD
+198. Sony Sports Ten 1
+199. Sony Sports Ten 2
+200. Sony Sports Ten 5
+201. Sony Ten Cricket
+202. Sony Ten Sports 1 HD
+203. Sony Ten Sports 2 HD
+204. Sony Ten Sports 5 HD
+205. Sony Yay!
+206. Sports Legends
+207. Sports Range
+208. Sportv [paid]
+209. Sr Music
+210. Star Movies Select
+211. Star News [paid]
+212. Star Sports 2
+213. Sun Bangla
+214. Sun Surya
+215. Sunnah [paid]
+216. Swerve Sports
+217. Syfy TV [paid]
+218. T Sports HD
+219. Taaza TV [paid]
+220. Taqbeer [paid]
+221. Teen Nick [paid]
+222. Telecine Cult
+223. Telecine Fun
+224. Telecine Premium
+225. Telecine Touch
+226. Teleritmo
+227. Ten Cricket
+228. Thanthi One
+229. Theq [paid]
+230. Tigo Sports
+231. Time TV Usa [paid]
+232. Tlc HD
+233. Tnt Sports 1
+234. Trt World [paid]
+235. Trt World HD
+236. Tsn 1 [paid]
+237. Tsn 2 [paid]
+238. Tsn 3 [paid]
+239. TV One [paid]
+240. Tv9 Bharatvarsh [paid]
+241. Untold Stories Of The E R
+242. Vissa TV
+243. Vtv Usa [paid]
+244. Wc Match Recap
+245. Willow Extra
+246. Willow Sports 2 [paid]
+247. Willow TV [paid]
+248. Win+ Futbol
+249. World Muzzik [paid]
+250. Zainabia Channel
+251. Zee 24 Ghanta [paid]
+252. Zee Action
+253. Zee Anmol
+254. Zee Bangla Cinema
+255. Zee Bangla HD
+256. Zee Bangla Sonar [paid]
+257. Zee Bollywood
+258. Zee Cafe
+259. Zee Cinema HD
+260. Zee TV HD
+261. Zing
+262. Zoom TV [paid]
 
 ================================
 END REPORT
